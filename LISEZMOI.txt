@@ -11,7 +11,8 @@ Fichiers du dépôt GitHub (dépôt scaglia, relié au site Netlify scaglia) :
   package.json            dépendance de la fonction de synchronisation
   netlify/functions/      la fonction serveur qui garde la copie d'équipe chiffrée
   public/index.html       tout le site : accueil, écran du code, outil, démo
-  public/og.png           image d'aperçu du lien (LinkedIn, mails, messageries), 1200 par 630
+  public/og-image.png     image d'aperçu du lien (LinkedIn, mails, messageries), 1200 par 627
+                          (l'ancienne public/og.png n'est plus utilisée, elle peut être supprimée)
   public/_headers         en têtes de sécurité (Content Security Policy stricte, noindex)
   public/robots.txt       seuls les robots d'aperçu de lien sont admis, les moteurs de recherche non
 
@@ -21,7 +22,7 @@ Adresses du site (scaglia.netlify.app) :
   /#home                  page d'accueil, même sur un appareil qui a déjà un code
   /#access                écran du code, pour ouvrir l'outil sur un nouvel appareil
   /#demo  /#demo-fr       démo sur données fictives, sans code
-  /#presentation  /#presentation-fr     visite animée d'environ une minute
+  /#presentation  /#presentation-fr     visite animée d'environ une minute dix
   /#capture/priorites  documents  messages  weekend  live     écrans figés pour les captures
   /#capture-fr/...        mêmes écrans, signature en français
   /#demo-form             aperçu du formulaire envoyé aux membres de l'équipe
