@@ -1,2 +1,15 @@
+# Link preview robots only (LinkedIn, mail and messaging apps): they read the title and the preview image.
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Discordbot
+User-agent: SkypeUriPreview
+Allow: /
+
+# Everything else stays out. The pages also carry "noindex, nofollow".
 User-agent: *
 Disallow: /
