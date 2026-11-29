@@ -14,6 +14,7 @@ Fichiers du dépôt GitHub (dépôt scaglia, relié au site Netlify scaglia) :
   public/og-image.png     image d'aperçu du lien (LinkedIn, mails, messageries), 1200 par 627
                           (l'ancienne public/og.png n'est plus utilisée, elle peut être supprimée)
   public/_headers         en têtes de sécurité (Content Security Policy stricte, noindex)
+  public/_redirects       adresses sans # (/presentation, /presentation-fr, /demo, /demo-fr) servies par index.html
   public/robots.txt       seuls les robots d'aperçu de lien sont admis, les moteurs de recherche non
 
 Adresses du site (scaglia.netlify.app) :
@@ -21,8 +22,9 @@ Adresses du site (scaglia.netlify.app) :
                           (sur un appareil qui a déjà ouvert l'outil avec un code : écran du code)
   /#home                  page d'accueil, même sur un appareil qui a déjà un code
   /#access                écran du code, pour ouvrir l'outil sur un nouvel appareil
-  /#demo  /#demo-fr       démo sur données fictives, sans code
-  /#presentation  /#presentation-fr     visite animée d'environ une minute dix
+  /demo  /demo-fr         démo sur données fictives, sans code (anciennes adresses /#demo et /#demo-fr toujours valables)
+  /presentation  /presentation-fr     visite animée d'environ une minute vingt (anciennes adresses /#presentation et /#presentation-fr toujours valables)
+                          pour LinkedIn, donner les adresses sans # : LinkedIn supprime ce qui suit le #
   /#capture/priorites  documents  messages  weekend  live     écrans figés pour les captures
   /#capture-fr/...        mêmes écrans, signature en français
   /#demo-form             aperçu du formulaire envoyé aux membres de l'équipe
