@@ -1,15 +1,34 @@
 Team Support, édition Scaglia Racing Team (démonstration pour une écurie fictive)
 
-Même outil que la version LN4 Fusion, mêmes fonctions, même sécurité. Seuls changent :
-  le nom d'équipe par défaut (Scaglia Racing Team), le nom de l'équipe de démo,
-  les couleurs par défaut (rosso, giallo, blanc), le motif de fond et le logo par défaut,
-  les titres de la présentation (#demo et #demo-fr).
+Même outil que la version LN4 Fusion, mêmes fonctions, même sécurité. Ce qui change :
+  le nom d'équipe par défaut (Scaglia Racing Team) et celui de l'équipe de démo,
+  les couleurs par défaut (noir et or), le motif de fond en damier et le logo,
+  les textes de présentation, écrits pour toutes les catégories,
+  une page d'accueil publique, un mode présentation et un mode capture.
 
-À déposer sur GitHub dans un dépôt séparé (par exemple team-support-scaglia), relié à un site Netlify séparé :
+Fichiers du dépôt GitHub (dépôt scaglia, relié au site Netlify scaglia) :
   netlify.toml            réglages Netlify (le site est dans le dossier public)
   package.json            dépendance de la fonction de synchronisation
   netlify/functions/      la fonction serveur qui garde la copie d'équipe chiffrée
-  public/                 le site : index.html, _headers, robots.txt
+  public/index.html       tout le site : accueil, écran du code, outil, démo
+  public/og.png           image d'aperçu du lien (LinkedIn, mails, messageries), 1200 par 630
+  public/_headers         en têtes de sécurité (Content Security Policy stricte, noindex)
+  public/robots.txt       seuls les robots d'aperçu de lien sont admis, les moteurs de recherche non
+
+Adresses du site (scaglia.netlify.app) :
+  /                       page d'accueil, en anglais ou en français selon le navigateur
+                          (sur un appareil qui a déjà ouvert l'outil avec un code : écran du code)
+  /#home                  page d'accueil, même sur un appareil qui a déjà un code
+  /#access                écran du code, pour ouvrir l'outil sur un nouvel appareil
+  /#demo  /#demo-fr       démo sur données fictives, sans code
+  /#presentation  /#presentation-fr     visite animée d'environ une minute
+  /#capture/priorites  documents  messages  weekend  live     écrans figés pour les captures
+  /#capture-fr/...        mêmes écrans, signature en français
+  /#demo-form             aperçu du formulaire envoyé aux membres de l'équipe
+
+Mémoire du navigateur : les données de l'équipe sont toujours chiffrées (clé tms_vault_v1).
+Deux réglages d'affichage sont gardés en clair, sans aucune donnée : le thème clair ou sombre
+(tms_theme) et la langue de l'accueil (tms_lang).
 
 Un site séparé veut dire des données séparées : code d'équipe, code administrateur, verrou et copie d'équipe
 n'ont rien en commun avec le site LN4 Fusion.
