@@ -1976,6 +1976,7 @@ body.sx-tour #lg .lg-f{display:none}
 @media(prefers-reduced-motion:reduce){.fx-roll .tk.fx-pop .box{animation:none}.fx-roll .ph{transform:none}}
 
 #sx-f.k9 #fx-cap{left:50%;top:62%;width:min(88vw,1000px);transform:translateX(-50%);text-align:center}
+#sx-f.pre .fx-top,#sx-f.pre .fx-bot,#sx-f.pre #fx-stage,#sx-f.pre #fx-cap{visibility:hidden}
 /* second pass: shots */
 .f2-shot{perspective:1600px;perspective-origin:60% 46%}
 .f2-lay{position:absolute;transform-style:preserve-3d;visibility:hidden}
@@ -2462,7 +2463,10 @@ var m=d.getElementById('sx-meet'),sr=m.querySelector('.sr');if(!sr){sr=d.createE
 
 var fr=false;try{fr=/^#(demo|presentation)-fr$/.test(RH());if(fr){d.documentElement.lang='fr';sxApply('fr')}}catch(e){}
 window.SXSEEN=false;try{window.SXSEEN=localStorage.getItem('tms_intro')==='1'}catch(e){}
-if(SXSEEN){d.getElementById('sx-w').classList.remove('on');d.getElementById('sx-c').classList.add('on');d.getElementById('sx-c-h').textContent=SXT[fr?'fr':'en'].c_r}
+// a visitor who comes from the Acton Brothers site (or by a link ending in #film) goes straight to the film; a page reload does not play it again
+window.SXDIR=false;try{var nv=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate',rf='';try{rf=new URL(d.referrer).hostname}catch(e){}window.SXDIR=nv==='navigate'&&(/(^|\.)actonbrotherslondon\.com$/.test(rf)||location.hash==='#film')}catch(e){}
+if(SXDIR){d.getElementById('sx-w').classList.remove('on');d.getElementById('sx-f').classList.add('on','pre')}
+else if(SXSEEN){d.getElementById('sx-w').classList.remove('on');d.getElementById('sx-c').classList.add('on');d.getElementById('sx-c-h').textContent=SXT[fr?'fr':'en'].c_r}
 if(d.documentElement.classList.contains('sxr'))setTimeout(function(){[].forEach.call(d.querySelectorAll('#sx-w .sx-dial'),function(x){x.style.setProperty('--v','2.6')})},350)})()
 </script>
 
@@ -4364,7 +4368,7 @@ function sxHide(){document.documentElement.classList.remove('sx-on','sxr');$$('#
 function sxSnap(){const e=sxEv();SX.snap=e?JSON.stringify(e):null}
 function sxRest(){window.Date=PZ.RD;PZ.live=null;if(SX.ui){wkDay=SX.ui.wk;lvDay=SX.ui.lv}const e=sxEv();if(!e||!SX.snap)return;const o=JSON.parse(SX.snap);Object.keys(e).forEach(k=>{delete e[k]});Object.assign(e,o);state.cur=e.id;openP.clear()}
 function sxBoot(){try{SX.ui={wk:wkDay,lv:lvDay};pzData(false);window.Date=PZ.RD;PZ.live=null;renderAll();sxSnap()}catch(x){console.error(x)}
- sxApply(DEMO_FR?'fr':'en');SX.ready=true;const back=!!window.SXSEEN,w=SX.want;SX.want=null;if(back)$('#sx-c-h').textContent=sxL().c_r;sxShow(back?'sx-c':'sx-w');$$('#sx-w .sx-dial,#sx-c .sx-dial').forEach(x=>x.style.setProperty('--v','2.6'));setTimeout(()=>{const b=$(back?'#sx-tour':'#sx-start');if(b&&b.offsetParent&&!SX.busy)b.focus({preventScroll:true})},80);if(w)w()}
+ sxApply(DEMO_FR?'fr':'en');SX.ready=true;if(window.SXDIR){window.SXDIR=false;SX.want=null;$$('#sx-w .sx-dial,#sx-c .sx-dial').forEach(x=>x.style.setProperty('--v','2.6'));try{fxStart();return}catch(x){console.error(x)}}const back=!!window.SXSEEN,w=SX.want;SX.want=null;if(back)$('#sx-c-h').textContent=sxL().c_r;sxShow(back?'sx-c':'sx-w');$$('#sx-w .sx-dial,#sx-c .sx-dial').forEach(x=>x.style.setProperty('--v','2.6'));setTimeout(()=>{const b=$(back?'#sx-tour':'#sx-start');if(b&&b.offsetParent&&!SX.busy)b.focus({preventScroll:true})},80);if(w)w()}
 // the person whose outbound flight is theirs alone: the one the midnight scene and step 5 are about
 function sxWho(e){const P=e.people,c={};P.forEach(p=>{if(has(p.fout))c[p.fout]=(c[p.fout]||0)+1});let i=P.findIndex(p=>has(p.name)&&has(p.fout)&&c[p.fout]===1&&has(p.fout_t));if(i<0)i=P.findIndex(p=>has(p.name)&&has(p.fout));return i}
 function sxNew(p){const m=/^(\D*?)(\d+)\s*$/.exec(String(p.fout||''));const fl=m?m[1]+(+m[2]+2):'MB 218';const d=String(p.fout_t||'').split(' ')[0];return {fl,t:(d?d+' ':'')+'11:05',h:'11:05'}}
@@ -4554,7 +4558,7 @@ function fxPlay(){if(FX.ended||FX.t>=FX.T-.02){FX.ended=false;fxSeek(0)}FX.play=
 function fxPause(){FX.play=false;$('#sx-f').classList.add('paused');$('#fx-pp').setAttribute('aria-label',sxL().f_pp[1]);fxAmb()}
 function fxTexts(){const L=sxL();$('#sx-f').setAttribute('aria-label',L.f_rg);$('#fx-open').textContent=L.f_open;$('#fx-skl').textContent=L.f_sk;$('#fx-sndl').textContent=L.f_snd[FX.snd?1:0];$('#fx-bar').setAttribute('aria-label',L.f_pos);$('#fx-p1').textContent=L.f_p1;$('#fx-p1s').textContent=L.f_p1s;const bk=$('#fx-back');bk.lastChild.textContent=L.f_back;
  const bar=$('#fx-bar');bar.innerHTML='';FX.segs=FXC.map((C,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.className='fx-seg'+(i===0||i===8?' cap':'')+(i===7?' ov':'')+(i>=FX.nb?' un':'');b.style.setProperty('--d',C.b-C.a);b.dataset.i=i;b.innerHTML='<i><b></b></i><span></span>';b.lastChild.textContent=i>0&&i<8?L.f_ch[i-1]:' ';if(i>=FX.nb)b.title=L.f_un;else if(i>0&&i<8)b.setAttribute('aria-label',L.f_ch[i-1]);bar.append(b);return {el:b,b:b.querySelector('b'),v:-1}});FX.ui={};FX.cap=-2}
-function fxStart(){if(!SX.ready){SX.want=fxStart;return}SX.busy=true;SX.tok++;sxTourOff();sxRest();renderAll();FX.rm=RM.matches;fxTexts();if(!FX.m)fxBuild();sxShow('sx-f');fxSize();fxLayout();FX.on=true;FX.ended=false;fxSeek(0);fxPlay();fx2Pre();FX.last=performance.now();cancelAnimationFrame(FX.raf);FX.raf=requestAnimationFrame(fxTick);setTimeout(()=>{if(FX.on)$('#fx-pp').focus({preventScroll:true})},80)}
+function fxStart(){if(!SX.ready){SX.want=fxStart;return}SX.busy=true;SX.tok++;sxTourOff();sxRest();renderAll();FX.rm=RM.matches;fxTexts();if(!FX.m)fxBuild();sxShow('sx-f');$('#sx-f').classList.remove('pre');fxSize();fxLayout();FX.on=true;FX.ended=false;fxSeek(0);fxPlay();fx2Pre();FX.last=performance.now();cancelAnimationFrame(FX.raf);FX.raf=requestAnimationFrame(fxTick);setTimeout(()=>{if(FX.on)$('#fx-pp').focus({preventScroll:true})},80)}
 function fxStop(){FX.on=false;FX.play=false;cancelAnimationFrame(FX.raf);fxAmb()}
 function fxSkip(){fxStop();clearTimeout(F2.pt);sxRest();try{renderAll()}catch(_){}sxChoice()}
 // "Open this screen": the film waits, the real screen opens, one button comes back
