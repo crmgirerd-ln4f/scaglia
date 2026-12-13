@@ -2230,56 +2230,6 @@ html.sx-dl .sx-ci .sx-we{--dw:min(250px,29vh)}
 .f2-sheetw{border-radius:7px;box-shadow:0 1px 2px #07090A,0 16px 26px -12px #07090Af2,0 46px 80px -26px #07090A}
 .f2-phone{box-shadow:0 0 0 6px #0F1714,0 0 0 7px #F3EEE314,0 20px 30px -14px #07090Af2,0 60px 90px -30px #07090A}
 #fx-grain{opacity:.5!important}
-/* ======== the end card: the person behind it ======== */
-#sx-c{align-items:safe center;justify-content:center;padding:0;background:radial-gradient(90% 100% at 62% 40%,#0E2A2233 0,#07090A00 60%),#07090A}
-.ec{--ek:1;position:relative;display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:6vw;align-items:start;width:100%;max-width:calc(1560px * var(--ek));margin:auto;padding:clamp(36px,7vh,110px) 8vw clamp(40px,6vh,90px)}
-.ec-ph{margin:0;position:relative;aspect-ratio:4/5;background:#0F1714;box-shadow:0 1px 1px #07090A,0 22px 30px -18px #000}
-.ec-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.ec-ph img:not([src]){visibility:hidden}
-.ec-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 42%,#07090A00 52%,#07090A80 100%)}
-.ec-tx{min-width:0;text-align:left}
-.ec h1{margin:-.13em 0 0;font-family:var(--fr);font-weight:500;font-size:calc(56px * var(--ek));line-height:1;letter-spacing:-.005em;color:#F3EEE3}
-.ec-role{margin:calc(14px * var(--ek)) 0 0;font-family:var(--fs);font-size:calc(17px * var(--ek));line-height:1.4;color:#8C8A82}
-.ec-pts{list-style:none;margin:calc(30px * var(--ek)) 0 0;padding:0;display:grid;gap:calc(11px * var(--ek))}
-.ec-pts li{position:relative;padding-left:calc(20px * var(--ek));font-family:var(--fs);font-size:calc(17px * var(--ek));line-height:1.4;color:#F3EEE3}
-.ec-pts li::before{content:"";position:absolute;left:0;top:.62em;width:calc(5px * var(--ek));height:calc(5px * var(--ek));border-radius:50%;background:#A8915F}
-.ec-av{margin:calc(30px * var(--ek)) 0 0;font-family:var(--fr);font-style:italic;font-weight:500;font-size:calc(27px * var(--ek));line-height:1.18;color:#A8915F}
-.ec-btn{display:flex;flex-wrap:wrap;gap:calc(12px * var(--ek));margin:calc(30px * var(--ek)) 0 0}
-.ec-b{display:inline-flex;align-items:center;justify-content:center;min-height:calc(50px * var(--ek));padding:0 calc(30px * var(--ek));border-radius:999px;border:1px solid #F3EEE359;color:#F3EEE3!important;font-family:var(--fs);font-size:calc(15px * var(--ek));font-weight:600;letter-spacing:.06em;text-decoration:none!important;transition:background .2s,border-color .2s}
-.ec-b:hover{border-color:#F3EEE3}
-.ec-b.pri{background:#F3EEE3;border-color:#F3EEE3;color:#07090A!important}
-.ec-b.pri:hover{background:#F3EEE3e6}
-.ec-b:focus-visible,.ec .sx-lnk:focus-visible{outline:2px solid #F3EEE3;outline-offset:3px}
-.ec-ct{margin:calc(14px * var(--ek)) 0 0;font-family:var(--fs);font-size:calc(13.5px * var(--ek));color:#8C8A82}
-.ec-lk{display:flex;flex-wrap:wrap;gap:0 calc(22px * var(--ek));margin:calc(16px * var(--ek)) 0 0 -10px}
-#sx-c .ec .sx-lnk{display:inline-block;margin:0;font-size:calc(15px * var(--ek))}
-.ec-fic{grid-column:1/-1;margin:clamp(26px,5vh,64px) 0 0;font-family:var(--fs);font-size:calc(12px * var(--ek));line-height:1.5;color:#8C8A82;text-align:left}
-@media(min-width:1900px) and (min-height:1000px){.ec{--ek:1.3}}
-@media(min-width:2400px) and (min-height:1300px){.ec{--ek:1.6}}
-@media(max-height:720px) and (min-width:900px){.ec{padding-top:28px;padding-bottom:26px}.ec-pts,.ec-av,.ec-btn{margin-top:20px}.ec h1{font-size:48px}.ec-fic{margin-top:18px}}
-/* phone in portrait: the portrait on top, full width; text and buttons below, buttons full width */
-@media(max-width:767px),(max-width:999px) and (orientation:portrait){
- .ec{display:block;padding:0 0 34px;max-width:640px}
- .ec-ph{width:100%}
- .ec-ph::after{background:linear-gradient(180deg,#07090A00 62%,#07090A 100%)}
- .ec-tx{padding:22px 6vw 0}
- .ec h1{margin:0;font-size:42px}
- .ec-role,.ec-pts li{font-size:16px}
- .ec-pts,.ec-av,.ec-btn{margin-top:24px}
- .ec-av{font-size:24px}
- .ec-btn{flex-direction:column}.ec-b{width:100%;min-height:52px}
- .ec-ct{text-align:center}
- .ec-lk{justify-content:center;margin-left:0}
- .ec-fic{padding:0 6vw;margin-top:22px;text-align:center}
-}
-/* entrance: the portrait fades and rises 16 px, then the lines one by one, 0.12 s apart */
-@keyframes ecph{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
-@keyframes ecl{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
-#sx-c.on .ec-ph{animation:ecph 1s cubic-bezier(.16,1,.3,1) both}
-#sx-c.on .ec-l{animation:ecl .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.55s + var(--i,0) * .12s)}
-#sx-c.sx-in{animation:none!important}
-@media(prefers-reduced-motion:reduce){#sx-c.on .ec-ph,#sx-c.on .ec-l{animation:sxfade .4s both;animation-delay:0s}}
-
 /* the itineraries are printed on a warm ivory paper, never on white */
 :host(.f2-paper) #sheet,:host(.f2-paper) .sheet{--paper:#EDE7DA;--paper2:#E6DFD0;--txt:#171b18;--txt2:#2b302c;--ink:#171b18;--muted:#625e55;--faint:#8C8A82;--line:#cbc3b0;--soft:#e0d9c9;--hover:#e6dfd0;--bg:#d9d2c1;--navy:#07090A;--navy2:#0E2A22;--lime:#EDE7DA;color:#171b18;background-color:#EDE7DA!important;background-image:var(--ptex,none),linear-gradient(170deg,#EFE9DD 0,#EDE7DA 40%,#E5DECE 100%)!important;border:0!important}
 :host(.f2-paper) .sheet .sh,:host(.f2-paper) .sheet .sh *{color:#EDE7DA!important}
@@ -2288,6 +2238,102 @@ html.sx-dl .sx-ci .sx-we{--dw:min(250px,29vh)}
 :host(.f2-paper) .sheet h4,:host(.f2-paper) .sheet .kv b{color:#171b18!important}
 :host(.f2-paper) .sheet .kv span{color:#625e55!important}
 :host(.f2-paper) .sheet .em{background:#0E2A22!important}:host(.f2-paper) .sheet .em h4,:host(.f2-paper) .sheet .em .kv b{color:#EDE7DA!important}:host(.f2-paper) .sheet .em .kv span{color:#8C8A82!important}
+/* ======== the end card, 10 / 10: meet the person behind it ======== */
+#sx-c.on{flex-direction:column}
+#sx-c{align-items:center;justify-content:flex-start;padding:0;background:radial-gradient(90% 100% at 62% 40%,#0E2A2233 0,#07090A00 60%),#07090A;font-variant-numeric:tabular-nums}
+.ec{--ek:1;position:relative;display:grid;grid-template-columns:36% minmax(0,1fr);column-gap:calc(56px * var(--ek));align-items:start;width:calc(100% - 16vw);max-width:calc(1080px * var(--ek));margin:auto;padding:calc(34px * var(--ek)) 0 calc(20px * var(--ek))}
+.ec-lab{grid-column:1/-1;margin:0 0 calc(22px * var(--ek));font-family:var(--fs);font-size:calc(12px * var(--ek));font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#8C8A82}
+.ec-lab::before{content:"";display:inline-block;width:28px;height:1px;background:#8C8A82;vertical-align:middle;margin-right:12px}
+.ec-lab b,#sx #sx-f .fx-chl b,#fx-chn b{font-weight:500;color:#F3EEE3}
+.ec-ph{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:#0F1714;box-shadow:0 1px 1px #07090A,0 22px 30px -18px #000}
+.ec-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ec-ph img:not([src]){visibility:hidden}
+.ec-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 42%,#07090A00 52%,#07090A80 100%)}
+.ec-ph::before{content:"";position:absolute;inset:-160px 0 0 -160px;z-index:1;pointer-events:none;background-image:var(--grain,none);background-size:160px 160px;opacity:.5;animation:ecg 1s steps(1) infinite}
+@keyframes ecg{0%{transform:translate3d(0,0,0)}12%{transform:translate3d(53px,97px,0)}25%{transform:translate3d(106px,34px,0)}37%{transform:translate3d(19px,131px,0)}50%{transform:translate3d(72px,68px,0)}62%{transform:translate3d(125px,5px,0)}75%{transform:translate3d(38px,102px,0)}87%{transform:translate3d(91px,39px,0)}}
+.ec-tx{min-width:0;text-align:left}
+.ec h1{margin:-.13em 0 0;font-family:var(--fr);font-weight:500;font-size:calc(56px * var(--ek));line-height:1;letter-spacing:-.005em;color:#F3EEE3}
+.ec-role{margin:calc(12px * var(--ek)) 0 0;font-family:var(--fs);font-size:calc(17px * var(--ek));line-height:1.4;color:#8C8A82}
+.ec-q{margin:calc(24px * var(--ek)) 0 0;font-family:var(--fr);font-style:italic;font-weight:500;font-size:calc(30px * var(--ek));line-height:1.2;color:#F3EEE3;white-space:nowrap}
+.ec-q span,.ec-q i{display:inline-block;font-style:italic}
+.ec-q i,.ec-q .k{color:#A8915F}
+.ec-q br{display:none}
+.ec-rule{display:block;width:48px;height:1px;background:#A8915F;margin:calc(22px * var(--ek)) 0 0;transform-origin:0 50%}
+.ec-pts{list-style:none;margin:calc(22px * var(--ek)) 0 0;padding:0;display:grid;gap:calc(8px * var(--ek))}
+.ec-pts li{position:relative;padding-left:calc(20px * var(--ek));font-family:var(--fs);font-size:calc(16px * var(--ek));line-height:1.4;color:#F3EEE3}
+.ec-pts li::before{content:"";position:absolute;left:0;top:.62em;width:calc(5px * var(--ek));height:calc(5px * var(--ek));border-radius:50%;background:#A8915F}
+.ec-of{margin:calc(24px * var(--ek)) 0 0;font-family:var(--fr);font-style:italic;font-weight:500;font-size:calc(28px * var(--ek));line-height:1.18;color:#A8915F}
+.ec-av{margin:calc(8px * var(--ek)) 0 0;font-family:var(--fs);font-size:calc(14px * var(--ek));line-height:1.45;color:#8C8A82}
+.ec-btn{display:flex;flex-wrap:wrap;gap:calc(12px * var(--ek));margin:calc(22px * var(--ek)) 0 0}
+.ec-b{display:inline-flex;align-items:center;justify-content:center;min-height:calc(48px * var(--ek));padding:0 calc(30px * var(--ek));border-radius:999px;border:1px solid #F3EEE359;color:#F3EEE3!important;font-family:var(--fs);font-size:calc(15px * var(--ek));font-weight:600;letter-spacing:.06em;text-decoration:none!important;transition:background .2s,border-color .2s}
+.ec-b:hover{border-color:#F3EEE3}
+.ec-b.pri{background:#F3EEE3;border-color:#F3EEE3;color:#07090A!important}
+.ec-b.pri:hover{background:#F3EEE3e6}
+.ec-b:focus-visible,.ec .sx-lnk:focus-visible,.ec-ct a:focus-visible,.sx-know:focus-visible{outline:2px solid #F3EEE3;outline-offset:3px}
+.ec-ct{margin:calc(12px * var(--ek)) 0 0;font-family:var(--fs);font-size:calc(13.5px * var(--ek));color:#8C8A82}
+.ec-ct a{color:#8C8A82!important;text-decoration:none!important}.ec-ct a:hover{color:#F3EEE3!important}
+.ec-lk{display:flex;flex-wrap:wrap;gap:0 calc(22px * var(--ek));margin:calc(6px * var(--ek)) 0 0 -10px}
+#sx-c .ec .sx-lnk{display:inline-block;margin:0;font-size:calc(15px * var(--ek))}
+.ec-fic{flex:none;width:100%;margin:0;padding:0 6vw 16px;font-family:var(--fs);font-size:12px;line-height:1.5;color:#8C8A82;text-align:center}
+@media(min-width:1900px) and (min-height:1000px){.ec{--ek:1.3}.ec-fic{font-size:15px}}
+@media(min-width:2400px) and (min-height:1300px){.ec{--ek:1.6}.ec-fic{font-size:18px}}
+@media(max-height:860px) and (min-width:1000px){.ec{padding-top:18px;padding-bottom:10px}.ec-lab{margin-bottom:14px}.ec-q,.ec-of,.ec-btn,.ec-pts,.ec-rule{margin-top:16px}.ec h1{font-size:50px}.ec-q{font-size:28px}.ec-of{font-size:26px}.ec-pts li{font-size:15px}.ec-pts{gap:6px}}
+@media(max-width:1100px) and (min-width:768px){.ec{width:calc(100% - 12vw);column-gap:36px}.ec-q{white-space:normal}}
+/* phone in portrait: the portrait on top, full width; text, quote, offer and full width buttons below */
+@media(max-width:767px),(max-width:999px) and (orientation:portrait){
+ .ec{display:block;width:100%;padding:0 0 26px;max-width:640px}
+ .ec-lab{position:absolute;z-index:2;left:6vw;top:16px;margin:0}
+ .ec-ph{width:100%}
+ .ec-ph::after{background:linear-gradient(180deg,#07090A66 0,#07090A00 22%,#07090A00 62%,#07090A 100%)}
+ .ec-tx{padding:20px 6vw 0}
+ .ec h1{margin:0;font-size:42px}
+ .ec-role{font-size:16px}
+ .ec-q{white-space:normal;font-size:29px;margin-top:22px}.ec-q br{display:inline}
+ .ec-pts li{font-size:16px}
+ .ec-of{font-size:26px}
+ .ec-btn{flex-direction:column}.ec-b{width:100%;min-height:52px}
+ .ec-ct{text-align:center;font-size:14px}
+ .ec-lk{justify-content:center;margin-left:0}
+ .ec-fic{padding-bottom:22px}
+}
+/* entrance: the portrait rises 16 px and settles from 1.02; the lines one by one, 0.1 s apart; the four beats 0.25 s apart; the rule draws itself */
+@keyframes ecph{from{opacity:0;transform:translate3d(0,16px,0) scale(1.02)}to{opacity:1;transform:none}}
+@keyframes ecl{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes ecb{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+@keyframes ecr{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#sx-c.on .ec-ph{animation:ecph 1.6s cubic-bezier(.16,1,.3,1) both}
+#sx-c.on .ec-l{animation:ecl .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.5s + var(--i,0) * .1s)}
+#sx-c.on .ec-q span,#sx-c.on .ec-q i{animation:ecb .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.8s + var(--j,0) * .25s)}
+#sx-c.on .ec-rule.ec-l{animation:ecr .8s cubic-bezier(.65,0,.35,1) both;animation-delay:1.7s}
+#sx-c.on .ec-fic{animation:sxfade .8s 1.6s both}
+#sx-c.sx-in{animation:none!important}
+@media(prefers-reduced-motion:reduce){#sx-c.on .ec-ph,#sx-c.on .ec-l,#sx-c.on .ec-q span,#sx-c.on .ec-q i,#sx-c.on .ec-rule.ec-l,#sx-c.on .ec-fic{animation:sxfade .4s both;animation-delay:0s}.ec-ph::before{animation:none}}
+/* ======== welcome: signature and the quiet link to the end card ======== */
+.sx-sig{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 18px;text-align:left}
+.sx-av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#0F1714}
+.sx-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transform:scale(1.25)}
+.sx-av img:not([src]){visibility:hidden}
+.sx-sg b{display:block;font-family:var(--fs);font-size:14px;font-weight:500;line-height:1.3;color:#F3EEE3}
+.sx-sg small{display:block;font-family:var(--fs);font-size:13px;line-height:1.3;color:#8C8A82}
+.sx-know{display:block;margin:12px auto 0;padding:8px 6px;min-height:40px;background:none;border:0;font-family:var(--fs);font-size:14px;font-weight:500;color:#8C8A82!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.sx-know:hover{color:#F3EEE3!important}
+/* chapter labels: number in ivory, the last chapter keeps its label; figures never shift */
+#sx-f{font-variant-numeric:tabular-nums}
+#sx #sx-f.k9 .fx-chl{display:block;left:8vw;top:calc(var(--fcd,max(12.5%,108px)) - 36px * var(--fk,1));transform:none}
+@media(max-width:767px),(max-width:999px) and (orientation:portrait){#sx #sx-f.k9 .fx-chl{display:none}}
+#fx-who p+p{font-size:calc(36px * var(--fk,1))}
+@media(max-width:767px),(max-width:999px) and (orientation:portrait){#fx-who p+p{font-size:28px}}
+@media(max-height:520px) and (min-width:560px){#fx-who p+p{font-size:24px}#sx #sx-f.k9 .fx-chl{display:none}}
+/* welcome: everything down to the quiet link stays on the first screen; larger on large screens */
+.sx-go .sx-know{margin:0;min-height:36px;padding:6px}
+@media(max-height:960px) and (min-width:768px){html.sx-dl #sx-w .sx-we{--dw:min(180px,20vh)}#sx-w .sx-sig{margin-bottom:12px}}
+@media(max-height:860px) and (min-width:768px){html.sx-dl #sx-w .sx-we{--dw:min(150px,18vh)}#sx-w .sx-go{gap:4px}}
+@media(max-height:720px) and (min-width:768px){html.sx-dl #sx-w .sx-we{--dw:min(110px,15vh)}.sx-go .sx-know{min-height:30px;padding:3px 6px}}
+@supports (zoom:2){@media(min-width:1900px) and (min-height:1000px){#sx-w .sx-wi{zoom:1.25}html.sx-dl #sx-w .sx-we{--dw:200px}}@media(min-width:2400px) and (min-height:1300px){#sx-w .sx-wi{zoom:1.5}html.sx-dl #sx-w .sx-we{--dw:210px}}}
+@media(max-width:767px),(max-height:520px){#sx-w .sx-go{background:linear-gradient(180deg,#07090A00 0,#07090Af2 22%,#07090A 100%)!important;padding-top:22px}}
+@media(max-width:767px){.sx-go .sx-know{min-height:30px;padding:3px 6px}.ec-q{font-size:min(29px,6.7vw)}}
+#fx-chn{white-space:nowrap}
+@media(max-width:400px){#fx-chn{letter-spacing:.12em;font-size:11.5px}}
 /* guests of a round: the team's cards, with the values of the welcome on the line */
 .gc .pc-h{grid-template-columns:40px minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.5fr) auto 22px;gap:12px}
 .gc .gv{min-width:0}
@@ -2693,8 +2739,8 @@ if(!rm&&'IntersectionObserver' in window){lp.classList.add('anim');var io=new In
 <p class="sx-lead" data-sx="w_l">A short film, then the real tool I designed and built from scratch for a race team's travel, logistics and paddock life.</p>
 <p class="sx-note" data-sx="w_n">Shown on Scaglia, a fictional team.</p>
 <div class="sx-see"><h2 data-sx="w_s">What you will see</h2><ul><li data-sx="w_1">Every team member's flights in one place</li><li data-sx="w_2">Hotels and rooming lists, ready before arrival</li><li data-sx="w_3">A last minute problem solved in seconds</li></ul></div>
-<p class="sx-by" data-sx="w_b">Jean-Christian Girerd · Acton Brothers Ltd</p>
-<div class="sx-go"><button class="sx-btn" id="sx-start" data-sx="w_go">Start</button><span class="sx-dur" data-sx="w_d">75 seconds</span></div>
+<div class="sx-sig"><span class="sx-av"><img id="sx-av" alt="" draggable="false"></span><span class="sx-sg"><b>Jean-Christian Girerd</b><small>Acton Brothers Ltd</small></span></div>
+<div class="sx-go"><button class="sx-btn" id="sx-start" data-sx="w_go">Start</button><span class="sx-dur" data-sx="w_d">78 seconds</span><button class="sx-know" id="sx-know" data-sx="w_m">Meet Jean-Christian</button></div>
 </div></section>
 <section class="sx-s" id="sx-f" role="region" aria-label="Film">
 <div id="fx-glow" aria-hidden="true"></div>
@@ -2716,18 +2762,22 @@ if(!rm&&'IntersectionObserver' in window){lp.classList.add('anim');var io=new In
 <div class="fx-ctl"><button id="fx-pp" aria-label="Pause"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.6.6 0 00.9.5l9-5.8a.6.6 0 000-1L4.9 1.7a.6.6 0 00-.9.5z"/></svg></button><div id="fx-bar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="92" aria-valuenow="0" aria-label="Film position"></div><span id="fx-time">0:00</span></div></div>
 </section>
 <section class="sx-s" id="sx-c" role="dialog" aria-modal="true" aria-labelledby="sx-c-h"><div class="ec">
+<p class="ec-lab ec-l"><b>10 / 10</b> · <span data-sx="ec_t">Meet Jean-Christian</span></p>
 <figure class="ec-ph"><img id="ec-img" alt="" draggable="false"></figure>
 <div class="ec-tx">
 <h1 class="ec-l" id="sx-c-h">Jean-Christian Girerd</h1>
 <p class="ec-role ec-l" data-sx="ec_r">Travel, logistics and hospitality for race teams.</p>
-<ul class="ec-pts"><li class="ec-l" data-sx="ec_1">Ten years welcoming demanding guests in London and Paris hotels.</li><li class="ec-l" data-sx="ec_2">A working tool I designed and built from scratch.</li><li class="ec-l" data-sx="ec_3">Based in the Motor Valley from February 2027. French and English.</li></ul>
-<p class="ec-av ec-l" data-sx="ec_a">Available for the 2027 season, race by race or full season.</p>
-<div class="ec-btn ec-l"><a class="ec-b pri" id="sx-mail" href="mailto:jcgm@actonbrotherslondon.com" data-sx="ec_m">Get in touch</a><a class="ec-b" id="sx-page" href="https://actonbrotherslondon.com/motorsport" target="_blank" rel="noopener" data-sx="ec_p">My page</a><a class="ec-b" id="sx-li" href="https://www.linkedin.com/in/jean-christian-girerd-812044405/" target="_blank" rel="noopener">LinkedIn</a></div>
-<p class="ec-ct ec-l">jcgm@actonbrotherslondon.com · +33 7 45 21 73 06</p>
+<p class="ec-q" id="ec-q"></p>
+<i class="ec-rule ec-l" aria-hidden="true"></i>
+<ul class="ec-pts"><li class="ec-l" data-sx="ec_1"></li><li class="ec-l" data-sx="ec_2"></li><li class="ec-l" data-sx="ec_3"></li><li class="ec-l" data-sx="ec_4"></li></ul>
+<p class="ec-of ec-l" data-sx="ec_o">Start with one round. If it works, we continue.</p>
+<p class="ec-av ec-l" data-sx="ec_a"></p>
+<div class="ec-btn ec-l"><a class="ec-b pri" id="sx-mail" href="mailto:jcgm@actonbrotherslondon.com?subject=First%20round" data-sx="ec_m">Get in touch</a><a class="ec-b" id="sx-page" href="https://actonbrotherslondon.com/motorsport" target="_blank" rel="noopener" data-sx="ec_p">My page</a><a class="ec-b" id="sx-li" href="https://www.linkedin.com/in/jean-christian-girerd-812044405/" target="_blank" rel="noopener">LinkedIn</a></div>
+<p class="ec-ct ec-l"><a href="mailto:jcgm@actonbrotherslondon.com" id="sx-mail2">jcgm@actonbrotherslondon.com</a> · <a href="tel:+33745217306" id="sx-tel">+33 7 45 21 73 06</a></p>
 <p class="ec-lk ec-l"><button class="sx-lnk" id="sx-tour" data-sx="ec_x">Explore the tool</button><button class="sx-lnk" id="sx-again" data-sx="ec_w">Watch again</button></p>
 </div>
-<p class="ec-fic ec-l" data-sx="ec_f">Scaglia is a fictional team used for this demonstration. Jean-Christian Girerd · Acton Brothers Ltd</p>
 </div>
+<p class="ec-fic" data-sx="ec_f">Scaglia is a fictional team used for this demonstration. Jean-Christian Girerd · Acton Brothers Ltd</p>
 <div hidden><button id="sx-free"></button><button id="sx-jump" aria-expanded="false" aria-controls="sx-j"></button><div id="sx-j" hidden><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button><button class="sx-jt"><b></b></button></div></div>
 </section>
 <section class="sx-s" id="sx-e" role="dialog" aria-modal="true" aria-labelledby="sx-e-h"><div class="sx-ci">
@@ -2738,18 +2788,18 @@ if(!rm&&'IntersectionObserver' in window){lp.classList.add('anim');var io=new In
 </div>
 <div id="sxt" role="dialog" aria-label="Guided tour"><div class="sxt-c"></div><div class="sxt-h nt" id="sxt-h"></div><div class="sxt-p nt" id="sxt-p"><div class="sxt-r"><span class="sxt-n" id="sxt-n"></span><button class="sxt-x" id="sxt-x">Exit tour</button></div><p class="sxt-t" id="sxt-t"></p><p class="sxt-s" id="sxt-s" aria-live="polite"></p><div class="sxt-b"><span class="sxt-d" id="sxt-d" aria-hidden="true"></span><button class="sxt-bk" id="sxt-bk">Back</button><button class="sxt-nx" id="sxt-nx">Next</button></div></div></div>
 <script>
-window.SXT={en:{w_t:'How I run a race weekend.',w_l:"A short film, then the real tool I designed and built from scratch for a race team's travel, logistics and paddock life.",w_n:'Shown on Scaglia, a fictional team.',w_s:'What you will see',w_1:"Every team member's flights in one place",w_2:'Hotels and rooming lists, ready before arrival',w_3:'A last minute problem solved in seconds',w_b:'Jean-Christian Girerd · Acton Brothers Ltd',w_go:'Start',w_d:'78 seconds',i_sk:'Skip',i_rg:'Introduction',
+window.SXT={en:{w_t:'How I run a race weekend.',w_l:"A short film, then the real tool I designed and built from scratch for a race team's travel, logistics and paddock life.",w_n:'Shown on Scaglia, a fictional team.',w_s:'What you will see',w_1:"Every team member's flights in one place",w_2:'Hotels and rooming lists, ready before arrival',w_3:'A last minute problem solved in seconds',w_b:'Jean-Christian Girerd · Acton Brothers Ltd',w_go:'Start',w_d:'78 seconds',w_m:'Meet Jean-Christian',i_sk:'Skip',i_rg:'Introduction',
 d:['days to go','day to go'],cap:['Every flight for the whole team, in one place.','Rooms assigned. Everyone knows where they sleep.','Midnight. A flight is cancelled. Solved before anyone wakes up.'],lo:'Lights out. Everything is ready.',
 s_lg:'Logistics summary',s_tm:'Team sheet',s_pl:'Weekend plan',s_x:' cancelled',s_n:' entered, ',
-ec_r:'Travel, logistics and hospitality for race teams.',ec_1:'Ten years welcoming demanding guests in London and Paris hotels.',ec_2:'A working tool I designed and built from scratch.',ec_3:'Based in the Motor Valley from February 2027. French and English.',ec_a:'Available for the 2027 season, race by race or full season.',ec_m:'Get in touch',ec_p:'My page',ec_x:'Explore the tool',ec_w:'Watch again',ec_f:'Scaglia is a fictional team used for this demonstration. Jean-Christian Girerd · Acton Brothers Ltd',c_g:'Guided tour',c_gs:'Step by step, about 2 minutes',c_e:'Explore alone',c_es:'Open the full tool',c_a:'Watch the intro again',
+ec_t:'Meet Jean-Christian',ec_r:'Travel, logistics and hospitality for race teams.',ec_q:['\u201c','Since I was five.','One dream.','One life.','Flat out.','\u201d'],ec_1:'Ten years welcoming demanding guests in London and Paris hotels.',ec_2:'A working tool I designed and built from scratch.',ec_3:'Based in the Motor Valley from February 2027. French and English.',ec_4:'Reachable day and night during race weeks.',ec_o:'Start with one round. If it works, we continue.',ec_a:'Available for the 2027 season, race by race or full season. Invoiced per round through Acton Brothers Ltd.',ec_m:'Get in touch',ec_s:'First round',ec_p:'My page',ec_x:'Explore the tool',ec_w:'Watch again',ec_w0:'Watch the film',ec_f:'Scaglia is a fictional team used for this demonstration. Jean-Christian Girerd · Acton Brothers Ltd',c_g:'Guided tour',c_gs:'Step by step, about 2 minutes',c_e:'Explore alone',c_es:'Open the full tool',c_a:'Watch the intro again',
 e_t:'This is how I work for a team: everything ready before the lights go out.',e_m:'Meet Jean-Christian',e_ms:'actonbrotherslondon.com',nt:' (opens in a new tab)',
 t_rg:'Guided tour',t_n:['Step ',' of '],t_x:'Exit tour',t_b:'Back',t_nx:'Next',t_f:'Finish',
 t_l:['Race weekend','Timeline','Team and documents','Details from the team','Flights and hotels','Messages and itineraries','Live','Season'],c_j:'Jump to a feature',c_jt:['Timeline','Team','Documents','Flights and hotels','Messages','Itineraries','Live','Season'],
 t_s:['One screen for the whole weekend: who travels, when, and where.','Every deadline, from eight weeks out to the debrief.','Passports, visas and what is missing, person by person.','Team members fill in their own details on their phone.','Every flight and every room, always up to date.','Messages and itineraries written for you.','On the circuit: the next item, who arrives, who leaves.','The whole season, every round, every person.']},
-fr:{w_t:'Une course, organisée à la minute près.',w_l:"Un court film, puis le véritable outil que j'ai conçu et construit de A à Z pour les voyages, la logistique et la vie au paddock d'une écurie.",w_n:'Présenté sur Scaglia, une écurie fictive.',w_s:'Ce que vous allez voir',w_1:"Les vols de toute l'équipe au même endroit",w_2:"Les hôtels et les listes des chambres, prêts avant l'arrivée",w_3:'Un imprévu de dernière minute réglé en quelques secondes',w_b:'Jean-Christian Girerd · Acton Brothers Ltd',w_go:'Commencer',w_d:'78 secondes',i_sk:'Passer',i_rg:'Introduction',
+fr:{w_t:'Une course, organisée à la minute près.',w_l:"Un court film, puis le véritable outil que j'ai conçu et construit de A à Z pour les voyages, la logistique et la vie au paddock d'une écurie.",w_n:'Présenté sur Scaglia, une écurie fictive.',w_s:'Ce que vous allez voir',w_1:"Les vols de toute l'équipe au même endroit",w_2:"Les hôtels et les listes des chambres, prêts avant l'arrivée",w_3:'Un imprévu de dernière minute réglé en quelques secondes',w_b:'Jean-Christian Girerd · Acton Brothers Ltd',w_go:'Commencer',w_d:'78 secondes',w_m:'Découvrir Jean-Christian',i_sk:'Passer',i_rg:'Introduction',
 d:['jours avant la course','jour avant la course'],cap:["Tous les vols de l'équipe, au même endroit.",'Chambres attribuées. Chacun sait où il dort.',"Minuit. Un vol est annulé. Réglé avant le réveil de l'équipe."],lo:'Feux éteints. Tout est prêt.',
 s_lg:'Synthèse logistique',s_tm:"Feuille d'équipe",s_pl:'Plan du week end',s_x:' annulé',s_n:' saisi, ',
-ec_r:'Voyages, logistique et hospitalité pour les écuries.',ec_1:"Dix ans d'accueil de clients exigeants dans des hôtels à Londres et à Paris.",ec_2:'Un outil qui fonctionne, conçu et réalisé de A à Z.',ec_3:'Installé dans la Motor Valley dès février 2027. Français et anglais.',ec_a:'Disponible pour la saison 2027, course par course ou à la saison.',ec_m:'Me contacter',ec_p:'Ma page',ec_x:"Explorer l'outil",ec_w:'Revoir le film',ec_f:'Scaglia est une écurie fictive utilisée pour cette démonstration. Jean-Christian Girerd · Acton Brothers Ltd',c_g:'Visite guidée',c_gs:'Pas à pas, environ 2 minutes',c_e:'Explorer seul',c_es:"Ouvrir l'outil complet",c_a:"Revoir l'introduction",
+ec_t:'Découvrir Jean-Christian',ec_r:'Voyages, logistique et hospitalité pour les écuries.',ec_q:['\u00ab\u00a0','Depuis mes cinq ans.','Un rêve.','Une vie.','Pied au plancher.','\u00a0\u00bb'],ec_1:"Dix ans d'accueil de clients exigeants dans des hôtels à Londres et à Paris.",ec_2:'Un outil qui fonctionne, conçu et réalisé de A à Z.',ec_3:'Installé dans la Motor Valley dès février 2027. Français et anglais.',ec_4:'Joignable jour et nuit pendant les semaines de course.',ec_o:'Commençons par une manche. Si ça marche, on continue.',ec_a:'Disponible pour la saison 2027, course par course ou à la saison. Facturé à la manche par Acton Brothers Ltd.',ec_m:'Me contacter',ec_s:'Première manche',ec_p:'Ma page',ec_x:"Explorer l'outil",ec_w:'Revoir le film',ec_w0:'Voir le film',ec_f:'Scaglia est une écurie fictive utilisée pour cette démonstration. Jean-Christian Girerd · Acton Brothers Ltd',c_g:'Visite guidée',c_gs:'Pas à pas, environ 2 minutes',c_e:'Explorer seul',c_es:"Ouvrir l'outil complet",c_a:"Revoir l'introduction",
 e_t:"Voilà comment je travaille pour une équipe : tout est prêt avant l'extinction des feux.",e_m:'Rencontrer Jean-Christian',e_ms:'actonbrotherslondon.com',nt:' (ouvre un nouvel onglet)',
 t_rg:'Visite guidée',t_n:['Étape ',' sur '],t_x:'Quitter la visite',t_b:'Retour',t_nx:'Suivant',t_f:'Terminer',
 t_l:['Week end de course','Rétroplanning','Équipe et documents',"Les informations de l'équipe",'Vols et hôtels','Messages et itinéraires','Live','Saison'],c_j:'Aller à une fonction',c_jt:['Rétroplanning','Équipe','Documents','Vols et hôtels','Messages','Itinéraires','Live','Saison'],
@@ -4780,17 +4830,17 @@ document.addEventListener('keydown',x=>{if(SX.ti>=0){if(x.key==='Escape'){x.prev
 $('#sx-jump').onclick=()=>sxJumpUI($('#sx-j').hidden);$$('#sx-j button').forEach((b,i)=>{b.onclick=()=>sxJump(i)});
 
 // ======== the film: a single clock, every frame a pure function of time (so it can pause, jump and scrub)
-Object.assign(SXT.en,{f_rg:'Film',f_ch:['8 weeks to go','The team','7 days to go','3 days to go','Guests','1 day to go','Race weekend','The season'],f_cap:['Every race starts _long before_ the lights go out.','Eight weeks out. Every deadline _already set._','One line _per person._','Every detail _encrypted._ Nothing leaves the team.','Every _flight._','Messages written. Itineraries _ready._','Sponsors and guests, _looked after._','_Midnight._','_Solved_ before anyone wakes.','On the circuit, everything _in your pocket._','And _on budget._','Not one race. _The whole season._','Lights out. The team _only thinks about the race._'],f_who:['Jean-Christian Girerd','Travel, logistics and _hospitality_ for race teams.'],f_fin:'Lights out',f_open:'Open this screen',f_back:'Back to the film',f_snd:['Sound off','Sound on'],f_pp:['Pause','Play'],f_sk:'Skip',f_pos:'Film position',f_un:'Second pass',f_p1:'End of the first pass.',f_p1s:'Chapters 2 to 7 and the finale come next.',f_done:[' of ',' tasks done']});
-Object.assign(SXT.fr,{f_rg:'Film',f_ch:['À 8 semaines',"L'équipe",'À 7 jours','À 3 jours','Invités','À 1 jour','Le week end','La saison'],f_cap:["Chaque course commence _bien avant_ l'extinction des feux.",'Huit semaines avant. Chaque échéance _déjà fixée._','Une ligne _par personne._',"Chaque donnée _chiffrée._ Rien ne sort de l'équipe.",'Chaque _vol._','Messages rédigés. Itinéraires _prêts._','Sponsors et invités, _choyés._','_Minuit._','_Réglé_ avant que quiconque se réveille.','Sur le circuit, tout _dans la poche._','Et _dans le budget._','Pas une course. _Toute la saison._',"Feux éteints. L'équipe _ne pense qu'à la course._"],f_who:['Jean-Christian Girerd','Voyages, logistique et _hospitalité_ pour les écuries.'],f_fin:'Feux éteints',f_open:'Ouvrir cet écran',f_back:'Retour au film',f_snd:['Son coupé','Son activé'],f_pp:['Pause','Lecture'],f_sk:'Passer',f_pos:'Position dans le film',f_un:'Deuxième passe',f_p1:'Fin de la première passe.',f_p1s:'Les chapitres 2 à 7 et le final arrivent ensuite.',f_done:[' sur ',' tâches faites']});
+Object.assign(SXT.en,{f_rg:'Film',f_ch:['8 weeks to go','The team','7 days to go','3 days to go','Guests','1 day to go','Race weekend','The season','Lights out'],f_cap:['Every race starts _long before_ the lights go out.','Eight weeks out. Every deadline _already set._','One line _per person._','Every detail _encrypted._ Nothing leaves the team.','Every _flight._','Messages written. Itineraries _ready._','Sponsors and guests, _looked after._','_Midnight._','_Solved_ before anyone wakes.','On the circuit, everything _in your pocket._','And _on budget._','Not one race. _The whole season._','Lights out. The team _only thinks about the race._'],f_who:['Jean-Christian Girerd','Travel, logistics and _hospitality_ for race teams.'],f_fin:'Lights out',f_open:'Open this screen',f_back:'Back to the film',f_snd:['Sound off','Sound on'],f_pp:['Pause','Play'],f_sk:'Skip',f_pos:'Film position',f_un:'Second pass',f_p1:'End of the first pass.',f_p1s:'Chapters 2 to 7 and the finale come next.',f_done:[' of ',' tasks done']});
+Object.assign(SXT.fr,{f_rg:'Film',f_ch:['S-8',"L'équipe",'J-7','J-3','Invités','J-1','Le week end','La saison','Feux éteints'],f_cap:["Chaque course commence _bien avant_ l'extinction des feux.",'Huit semaines avant. Chaque échéance _déjà fixée._','Une ligne _par personne._',"Chaque donnée _chiffrée._ Rien ne sort de l'équipe.",'Chaque _vol._','Messages rédigés. Itinéraires _prêts._','Sponsors et invités, _choyés._','_Minuit._','_Réglé_ avant que quiconque se réveille.','Sur le circuit, tout _dans la poche._','Et _dans le budget._','Pas une course. _Toute la saison._',"Feux éteints. L'équipe _ne pense qu'à la course._"],f_who:['Jean-Christian Girerd','Voyages, logistique et _hospitalité_ pour les écuries.'],f_fin:'Feux éteints',f_open:'Ouvrir cet écran',f_back:'Retour au film',f_snd:['Son coupé','Son activé'],f_pp:['Pause','Lecture'],f_sk:'Passer',f_pos:'Position dans le film',f_un:'Deuxième passe',f_p1:'Fin de la première passe.',f_p1s:'Les chapitres 2 à 7 et le final arrivent ensuite.',f_done:[' sur ',' tâches faites']});
 // the film runs 75 s. Scenes were authored on a longer clock: FXW maps the film clock onto it, chapter by chapter (the finale runs at its own speed)
 // the film in real seconds: opening, eight chapters, the lights, then the push through to the end card
-const FXC=[{k:'open',a:0,b:8.4},{k:'c1',a:8.4,b:15.4,l:0},{k:'c2',a:15.4,b:23.4,l:1},{k:'c3',a:23.4,b:30.4,l:2},{k:'c4',a:30.4,b:37.4,l:3},{k:'c8',a:37.4,b:45.4,l:4},{k:'c5',a:45.4,b:55.4,l:5},{k:'c6',a:55.4,b:63.4,l:6},{k:'c7',a:63.4,b:70.4,l:7},{k:'fin',a:70.4,b:76.7},{k:'end',a:76.7,b:77.7}];
+const FXC=[{k:'open',a:0,b:9.1},{k:'c1',a:9.1,b:16.1,l:0},{k:'c2',a:16.1,b:24.1,l:1},{k:'c3',a:24.1,b:31.1,l:2},{k:'c4',a:31.1,b:38.1,l:3},{k:'c8',a:38.1,b:46.1,l:4},{k:'c5',a:46.1,b:56.1,l:5},{k:'c6',a:56.1,b:64.1,l:6},{k:'c7',a:64.1,b:71.1,l:7},{k:'fin',a:71.1,b:77.4,l:8},{k:'end',a:77.4,b:78.4}];
 // each chapter plays on its own scene clock (the choreography inside a chapter is written in scene seconds)
 const FXL2={c1:[6,13],c2:[13,25],c3:[25,32.5],c4:[32.5,41.5],c8:[41.5,49.5],c5:[49.5,59.5],c6:[59.5,70],c7:[70,77],c9:[77,83.3]};
-const FXW=[[0,0],[7.6,5.2],[8.4,6],[15.4,13],[23.4,25],[30.4,32.5],[37.4,41.5],[45.4,49.5],[55.4,59.5],[63.4,70],[70.4,77],[76.7,83.3],[77.7,84.3]];
+const FXW=[[0,0],[8.3,5.2],[9.1,6],[16.1,13],[24.1,25],[31.1,32.5],[38.1,41.5],[46.1,49.5],[56.1,59.5],[64.1,70],[71.1,77],[77.4,83.3],[78.4,84.3]];
 function fxWarp(t){let i=1;while(i<FXW.length-1&&t>FXW[i][0])i++;const a=FXW[i-1],b=FXW[i];return a[1]+(t-a[0])*(b[1]-a[1])/(b[0]-a[0])}
 function fxInv(w){let i=1;while(i<FXW.length-1&&w>FXW[i][1])i++;const a=FXW[i-1],b=FXW[i];return a[0]+(w-a[1])*(b[0]-a[0])/(b[1]-a[1])}
-const FX={t:0,T:77.7,full:77.7,nb:11,on:false,play:false,drag:false,ended:false,last:0,raf:0,rm:false,snd:false,ac:null,pt:0,m:null,lay:null,cap:-2,ev:[],ui:{}};
+const FX={t:0,T:78.4,full:78.4,nb:11,on:false,play:false,drag:false,ended:false,last:0,raf:0,rm:false,snd:false,ac:null,pt:0,m:null,lay:null,cap:-2,ev:[],ui:{}};
 // a caption arrives with its scene (scene clock), then holds still
 // caption, chapter, from and to in scene seconds of that chapter; 'w' when the shot sits under the title, which may then run across the stage
 const FXK0=[[0,'c1',.1,3],[1,'c1',3.3,6.6],[2,'c2',.2,6.9,'w'],[3,'c2',7.3,11.5],[4,'c3',.2,7],[5,'c4',.2,8.5,'w'],[6,'c8',.2,7.5,'w'],[7,'c5',.2,5.2],[8,'c5',5.5,9.5],[9,'c6',.2,6.2],[10,'c6',6.5,10.3,'w'],[11,'c7',.2,6.5,'w'],[12,'c9',3.3,6.6]];
@@ -4833,7 +4883,7 @@ function fxLayout(){const m=FX.m,f=$('#sx-f');if(!m||!f.classList.contains('on')
  // when each completed row is ticked: the moment the focus line reaches it
  let prev=0;m.rows.forEach((r,j)=>{r.tau=1e9;if(!r.d0)return;let t=7.4;for(;t<FXL2.c1[1]-.7;t+=1/90){if(fxCamY(t)+(FX.rm?H*.2:26)>=L.ry[j])break}r.tau=Math.max(t+.06,prev+.11);prev=r.tau});
  FX.ev=FXE0.concat(m.rows.filter(r=>r.d0).map(r=>[r.tau,'check']),m.ph.map((p,i)=>[fxLitT(i),'lit']));Object.keys(F2.ch).forEach(k=>{const c=F2.ch[k];if(c.ev)FX.ev=FX.ev.concat(c.ev.map(e=>[c.a+e[0],e[1]]))});FX.ev.sort((a,b)=>a[0]-b[0]);
- m.ph.forEach(p=>{p.l=-1;p.pd=-1});m.rows.forEach(r=>{r.on=null});m.d=-1;m.pct=-1;fx2Layout()}
+ m.ph.forEach(p=>{p.l=-1;p.pd=-1});m.rows.forEach(r=>{r.on=null});m.d=-1;m.pct=-1;m.pn=-1;fx2Layout()}
 const FX1D=FXL2.c1[1]-7.5;
 function fxCamY(t){const L=FX.lay;if(FX.rm){const k=fcl(Math.floor((t-7)/(FX1D/L.pages)),0,L.pages-1);return flp(L.y0,L.y1,L.pages>1?k/(L.pages-1):0)}return flp(L.y0,L.y1,feq(fcl((t-7.2)/(FXL2.c1[1]-8),0,1)))}
 function fxLit(i,t){const L=FX.lay,f=fxCamY(t)+(FX.rm?L.H*.24:40);let l=fss(L.pt[i]-(L.mob?150:190),L.pt[i]-30,f);if(i===0)l=Math.max(l,1)*fss(6.7,7.5,t);return l}
@@ -4855,7 +4905,7 @@ function fxCh1(t,o){const m=FX.m,L=FX.lay,s=$('#fx-s1');if(!m||!L)return;if(o<=.
   if(on!==r.on){const fresh=r.on===false&&on&&FX.play&&!FX.drag;r.on=on;r.els.forEach(el=>{el.classList.toggle('done',on);const c=el.querySelector('input[type=checkbox]');if(c)c.checked=on;if(fresh&&!rm){el.classList.add('fx-pop');setTimeout(()=>el.classList.remove('fx-pop'),460)}})}});
  m.ph.forEach((p,i)=>{if(pd[i]===p.pd)return;p.pd=pd[i];const full=p.n>0&&pd[i]===p.n;p.els.forEach((el,k)=>{el.classList.toggle('full',full);el.classList.toggle('part',!full&&pd[i]>0);p.dot[k].innerHTML=full?ICON.ok:String(i+1);const c=p.cnt[k];if(c&&c.firstChild&&c.firstChild.nodeType===3)c.firstChild.nodeValue=pd[i]+' of '+p.n})});
  if(d!==m.d){m.d=d;m.pt.textContent=d+' of '+m.n+' tasks done'}
- const pct=Math.round(acc/m.n*1000)/10;if(pct!==m.pct){m.pct=pct;m.pp.textContent=Math.round(pct)+'%';m.pb.style.width=pct.toFixed(1)+'%'}
+ const pct=Math.round(acc/m.n*1000)/10;if(pct!==m.pct){m.pct=pct;m.pb.style.width=pct.toFixed(1)+'%'}{const pn=Math.round(d/m.n*100);if(pn!==m.pn){m.pn=pn;m.pp.textContent=pn+'%'}}
  const pi=rm?fss(6.6,7.2,t):feo(fcl((t-6.5)/1.2,0,1));m.prog.style.opacity=(pi*o).toFixed(3);m.prog.style.transform=rm?'none':'translate3d(0,'+((1-pi)*14).toFixed(2)+'px,0)'}
 // ---- canvas: darkness, dust, the line of light, the dial
 function fxGrain(){if(FX.gr)return;FX.gr=true;try{const k=document.createElement('canvas');k.width=k.height=160;const x=k.getContext('2d'),im=x.createImageData(160,160),r=fxRnd(11);for(let i=0;i<im.data.length;i+=4){const v=r()<.5?0:255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=Math.floor(r()*(v?7:28))}x.putImageData(im,0,0);$('#fx-grain').style.backgroundImage='url('+k.toDataURL('image/png')+')'}catch(_){}}
@@ -4923,9 +4973,9 @@ function fxCap(t){const k=FXK.findIndex(c=>t>=c.a-.02&&t<=c.b+.34),el=$('#fx-cap
  if(k<0)return;const c=FXK[k],S=el.children,n=S.length,st=n>1?Math.min(.07,.3/(n-1)):0,out=fss(c.b,c.b+.3,t),rm=FX.rm;for(let j=0;j<n;j++){const a=c.a+(rm?0:j*st),u=fss(a,a+.26,t),s=S[j].style;s.opacity=(u*(1-out)).toFixed(3);s.transform=rm||u>=1?'none':'translate3d(0,'+((1-u)*.16).toFixed(3)+'em,0)'}}
 // ---- controls
 function fxUI(t,force){const U=FX.ui,f=$('#sx-f'),c=fxChap(Math.min(t,FX.T-.01)),ci=FXC.indexOf(c),sec=Math.floor(t);
- if(force||U.sec!==sec){U.sec=sec;const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#fx-time').textContent=mm(sec)+' / '+mm(Math.round(FX.full));$('#fx-bar').setAttribute('aria-valuenow',sec);$('#fx-bar').setAttribute('aria-valuetext',mm(sec)+(c.l!==undefined?', '+sxL().f_ch[c.l]:c.k==='fin'?', '+sxL().f_fin:''))}
+ if(force||U.sec!==sec){U.sec=sec;const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#fx-time').textContent=mm(sec)+' / '+mm(Math.round(FX.full));$('#fx-bar').setAttribute('aria-valuenow',sec);$('#fx-bar').setAttribute('aria-valuetext',mm(sec)+(c.l!==undefined?', '+sxL().f_ch[c.l]:''))}
  FX.segs.forEach((s,i)=>{const C=FXC[i],v=Math.round(fcl((t-C.a)/(C.b-C.a),0,1)*400)/400;if(s.v!==v){s.v=v;s.b.style.transform='scaleX('+v+')'}});
- if(force||U.ci!==ci){U.ci=ci;FX.segs.forEach((s,i)=>s.el.classList.toggle('cur',i===ci));const nm=c.l!==undefined?sxL().f_ch[c.l]:c.k==='fin'?sxL().f_fin:'',cen=c.k==='fin'||c.k==='end';$('#fx-chn').textContent=nm;$('#fx-chl').textContent=nm;$('#fx-open').hidden=!(FXO[c.k]&&ci<FX.nb);$('#fx-fic').hidden=!(FX.dir&&ci===0);f.classList.toggle('k0',ci===0);f.classList.toggle('k9',cen);f.classList.toggle('kt',false);f.classList.toggle('k1',ci>0&&!cen);FX.cap=-2}
+ if(force||U.ci!==ci){U.ci=ci;FX.segs.forEach((s,i)=>s.el.classList.toggle('cur',i===ci));const nm=c.l!==undefined?sxL().f_ch[c.l]:'',num=c.l!==undefined?String(c.l+1).padStart(2,'0')+' / 10':'',cen=c.k==='fin'||c.k==='end';{const put=e=>{e.textContent='';if(!nm)return;const b=document.createElement('b');b.textContent=num;e.append(b,' · '+nm)};put($('#fx-chn'));put($('#fx-chl'))}$('#fx-open').hidden=!(FXO[c.k]&&ci<FX.nb);$('#fx-fic').hidden=!(FX.dir&&ci===0);f.classList.toggle('k0',ci===0);f.classList.toggle('k9',cen);f.classList.toggle('kt',false);f.classList.toggle('k1',ci>0&&!cen);FX.cap=-2}
  const la=c.l!==undefined?fss(c.a+.05,c.a+.5,t)*(1-fss(Math.min(c.b,FX.T)-.5,Math.min(c.b,FX.T)-.15,t)):0;if(U.la!==la){U.la=la;$('#fx-chl').style.opacity=la.toFixed(3)}
 }
 function fxRender(t){const T0=t;t=fxWarp(t);if(!FX.rm){const g=$('#fx-grain'),k=Math.floor(t*24);if(FX.ui.gk!==k){FX.ui.gk=k;g.style.transform='translate3d('+((k*53)%160)+'px,'+((k*97)%160)+'px,0)'}}fxCanvas(t);{const E1=FXL2.c1[1],x=FX.rm?fss(E1-.6,E1-.05,t):feio(fcl((t-(E1-.55))/1.1,0,1));fxCh1(t,fss(5.8,7.2,t)*(1-Math.min(1,x*1.7)));const s1=$('#fx-s1');s1.style.transform=x>0&&!FX.rm?'scale('+(1+.5*x).toFixed(4)+')':'none'}fx2Render(t);fxCap(T0);fxUI(T0)}
@@ -4937,7 +4987,7 @@ function fxPlay(){if(FX.ended||FX.t>=FX.T-.02){FX.ended=false;fxSeek(0)}FX.play=
 function fxPause(){FX.play=false;$('#sx-f').classList.add('paused');$('#fx-pp').setAttribute('aria-label',sxL().f_pp[1]);fxAmb()}
 function fxTexts(){const L=sxL();$('#sx-f').setAttribute('aria-label',L.f_rg);$('#fx-open').textContent=L.f_open;$('#fx-fic').textContent=L.w_n;$('#fx-skl').textContent=L.f_sk;fxSndUI();$('#fx-bar').setAttribute('aria-label',L.f_pos);$('#fx-bar').setAttribute('aria-valuemax',FX.T);$('#fx-p1').textContent=L.f_p1;$('#fx-p1s').textContent=L.f_p1s;const bk=$('#fx-back');bk.lastChild.textContent=L.f_back;
  {const w=$('#fx-who');if(w){w.children[0].textContent=L.f_who[0];const p=w.children[1],s=L.f_who[1].split('_');p.textContent='';p.append(s[0]);const e=document.createElement('em');e.textContent=s[1];p.append(e,s[2]||'')}}
- const bar=$('#fx-bar');bar.innerHTML='';FX.segs=FXC.map((C,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.className='fx-seg'+(C.l===undefined&&C.k!=='fin'?' cap':'')+(i>=FX.nb?' un':'');b.style.setProperty('--d',C.b-C.a);b.dataset.i=i;b.innerHTML='<i><b></b></i><span></span>';b.lastChild.textContent=C.l!==undefined?L.f_ch[C.l]:C.k==='fin'?L.f_fin:' ';if(C.l!==undefined)b.setAttribute('aria-label',L.f_ch[C.l]);else if(C.k==='fin')b.setAttribute('aria-label',L.f_fin);bar.append(b);return {el:b,b:b.querySelector('b'),v:-1}});FX.ui={};FX.cap=-2}
+ const bar=$('#fx-bar');bar.innerHTML='';FX.segs=FXC.map((C,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.className='fx-seg'+(C.l===undefined?' cap':'')+(i>=FX.nb?' un':'');b.style.setProperty('--d',C.b-C.a);b.dataset.i=i;b.innerHTML='<i><b></b></i><span></span>';b.lastChild.textContent=C.l!==undefined?L.f_ch[C.l]:' ';if(C.l!==undefined)b.setAttribute('aria-label',L.f_ch[C.l]);bar.append(b);return {el:b,b:b.querySelector('b'),v:-1}});FX.ui={};FX.cap=-2}
 function fxStart(){if(!SX.ready){SX.want=fxStart;return}fx3Fonts();fx3Init();fxSnd0();SX.busy=true;SX.tok++;sxTourOff();sxRest();renderAll();FX.rm=RM.matches;fxTexts();if(!FX.m)fxBuild();sxShow('sx-f');$('#sx-f').classList.remove('pre');fxSize();fxLayout();FX.on=true;FX.ended=false;fxSeek(0);fxPlay();fx2Pre();FX.last=performance.now();cancelAnimationFrame(FX.raf);FX.raf=requestAnimationFrame(fxTick);setTimeout(()=>{if(FX.on)$('#fx-pp').focus({preventScroll:true})},80)}
 function fxStop(){FX.on=false;FX.play=false;cancelAnimationFrame(FX.raf);fxAmb()}
 function fxSkip(){fxStop();clearTimeout(F2.pt);sxRest();try{renderAll()}catch(_){}sxChoice()}
@@ -4983,7 +5033,7 @@ const fxDeg=v=>270*(v/8)-135;
 // the opening, in film seconds: black, ticks, the nine indexes, logo, needle, the swap for the complete dial; then launch, limiter, release
 // seconds of the film: 0.2 of black, ticks in 0.9, indexes 0.15 after them and 0.1 apart (0.6 each), logo 0.6, needle 0.4, swap at 2.36;
 // launch 2.4 to 3.5, limiter to 4.7, release to 5.7; the dial glides up to sixty percent (G0 to G1), the two lines hold, everything leaves from X0
-const DL={TK:[.2,1.1],I0:.35,IS:.1,ID:.6,LG:[1.3,1.9],ND:[1.9,2.3],SW:2.36,A:2.4,B:3.5,C:4.7,D:5.7,IDLE:.9,CAP:7.15,G0:4.8,G1:5.95,W1:[5.5,5.95],W2:[5.72,6.22],X0:8.05,X1:8.5};
+const DL={TK:[.2,1.1],I0:.35,IS:.1,ID:.6,LG:[1.3,1.9],ND:[1.9,2.3],SW:2.36,A:2.4,B:3.5,C:4.7,D:5.7,IDLE:.9,CAP:7.15,G0:4.8,G1:5.95,W1:[5.5,5.95],W2:[5.72,6.22],X0:8.75,X1:9.2};
 const fxBz=u=>{if(u<=0)return 0;if(u>=1)return 1;let lo=0,hi=1,s=.5;for(let n=0;n<22;n++){s=(lo+hi)/2;const x=3*(1-s)*(1-s)*s*.16+3*(1-s)*s*s*.3+s*s*s;if(x<u)lo=s;else hi=s}return 3*(1-s)*(1-s)*s+3*(1-s)*s*s+s*s*s};
 function fxDialEl(film){const I=F3.img,G=I.geo,d=document.createElement('div'),st=document.createElement('div');d.className='dl';d.setAttribute('aria-hidden','true');st.className='dl-st';d.appendChild(st);d.__st=st;
  const im=(cls,src,b,par)=>{const e=new Image();e.className=cls;e.alt='';e.draggable=false;e.decoding='sync';const w=b?b[2]:1200,h=b?b[3]:1200;e.width=w;e.height=h;e.style.width=w+'px';e.style.height=h+'px';if(b){e.style.left=b[0]+'px';e.style.top=b[1]+'px'}e.src=src;(par||st).appendChild(e);return e};
@@ -5041,16 +5091,16 @@ addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))docum
 // ======== sound: one score for the whole film, synthesised in the browser (nothing is loaded), played in step with the film clock.
 // No engine is synthesised: the film waits for a real recording. Until then the score is a warm tone and the five beats of the lights, and sound is off until asked for.
 //@@SCORE0
-function fxScoreMake(SR){const T=78,N=Math.round(SR*T),o=new Float32Array(N),TAU=6.283185307179586;let pos=0,seed=20261212,a1=0,a2=0;
+function fxScoreMake(SR){const T=78.7,N=Math.round(SR*T),o=new Float32Array(N),TAU=6.283185307179586;let pos=0,seed=20261212,a1=0,a2=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>8)/16777216},ss=(a,b,x)=>{const u=x<=a?0:x>=b?1:(x-a)/(b-a);return u*u*(3-2*u)};
  // a very low, warm tone: a fifth and its octave, two voices a hair apart so it breathes; a little air
- const V=[[110,.5],[110.33,.42],[164.81,.36],[165.2,.24],[220.4,.2],[55,.4]],BT=[0,1,2,3,4].map(i=>70.9+i*.45);
+ const V=[[110,.5],[110.33,.42],[164.81,.36],[165.2,.24],[220.4,.2],[55,.4]],BT=[0,1,2,3,4].map(i=>71.6+i*.45);
  function step(n){const end=Math.min(N,pos+n);for(;pos<end;pos++){const t=pos/SR;let s=0;
    // silence while the dial assembles, then in over 1.5 s; almost silent from 23:58 until it is solved; gone once the lights are out
-   const e=ss(2.4,3.9,t)*(1-.88*ss(45.4,46.5,t)*(1-ss(50.9,52.3,t)))*(1-ss(73.6,76.4,t))*(1+.14*Math.sin(TAU*.21*t));
+   const e=ss(2.4,3.9,t)*(1-.88*ss(46.1,47.2,t)*(1-ss(51.6,53,t)))*(1-ss(74.3,77.1,t))*(1+.14*Math.sin(TAU*.21*t));
    if(e>1e-4){let p=0;for(let k=0;k<V.length;k++)p+=V[k][1]*Math.sin(TAU*V[k][0]*t+k);const w=rnd()*2-1;a1+=(w-a1)*.16;a2+=(a1-a2)*.02;s+=e*(.03*p+.05*(a1-a2))}
    // five lights: five soft, deep beats
-   if(t>70.8&&t<74.2)for(let k=0;k<5;k++){const u=t-BT[k];if(u>0&&u<1){const p=TAU*(46*u+14*.09*(1-Math.exp(-u/.09)));s+=.2*ss(0,.045,u)*Math.exp(-u/.2)*(Math.sin(p)+.5*Math.sin(2*p)+.22*Math.sin(3*p))}}
+   if(t>71.5&&t<74.9)for(let k=0;k<5;k++){const u=t-BT[k];if(u>0&&u<1){const p=TAU*(46*u+14*.09*(1-Math.exp(-u/.09)));s+=.2*ss(0,.045,u)*Math.exp(-u/.2)*(Math.sin(p)+.5*Math.sin(2*p)+.22*Math.sin(3*p))}}
    o[pos]=s}return pos>=N}
  // a ceiling, never a hard edge
  function finish(){for(let i=0;i<N;i++){let y=o[i]*1.4;const a=Math.abs(y);if(a>.5)y=Math.sign(y)*(.5+.3*Math.tanh((a-.5)/.3));o[i]=y}const f=Math.round(SR*.02);for(let i=0;i<f;i++)o[N-1-i]*=i/f;return o}
@@ -5357,11 +5407,19 @@ F2.ch.c9={a:FXL2.c9[0],b:FXL2.c9[1],hold:true,tin:'wipe',td:1,build(){const S=f2
    const k=on.join();if(m.on.__k!==k){m.on.__k=k;const g=on.map((a,i)=>'radial-gradient(ellipse 7.6% 22% at '+X[i]+'% 49.3%,rgba(7,9,10,'+a+') 0,rgba(7,9,10,'+a+') 62%,rgba(7,9,10,0) 100%)').join(',');m.on.style.webkitMaskImage=g;m.on.style.maskImage=g}}else{m.h3.style.display='none';m.g.style.display=''}m.g.style.opacity=(f2E(r,-.2,.6)*(1-fss(OUT+.1,OUT+1,r)*.8)*(1-gone)).toFixed(3);m.g.style.transform='translateX(-50%) scale('+(rm?1:flp(.96,1.05,f2T(r,0,E))*(1+.7*px)).toFixed(4)+')';
   m.l.forEach((l,i)=>{const a=T0+i*ST,on=fss(a,a+.08,r)*(1-out),k=Math.round(on*50);if(l.__k!==k){l.__k=k;l.style.setProperty('--on',on.toFixed(2))}})},
  ev:[[.5,'beat'],[.95,'beat'],[1.4,'beat'],[1.85,'beat'],[2.3,'beat'],[3.22,'engine']]};
-// ---- the end card: the person behind it. The portrait travels inside the page (no request); the lines come in one by one
-(function(){f2Clock();const L=$$('#sx-c .ec-l');L.forEach((e,i)=>e.style.setProperty('--i',i));
- const put=()=>{try{if(!fx3Init()||!F3.img||!F3.img.portrait)return;const im=$('#ec-img');if(im&&!im.getAttribute('src'))im.src=F3.img.portrait}catch(_){}};
- const o=sxChoice;sxChoice=function(){put();return o.apply(this,arguments)};
- if(document.readyState!=='loading')setTimeout(put,600);else addEventListener('DOMContentLoaded',()=>setTimeout(put,600))})();
+// ---- the end card, 10 / 10: the person behind it. The portrait travels inside the page (no request); the lines come in one by one
+(function(){f2Clock();
+ const order=()=>{$$('#sx-c .ec-l').forEach((e,i)=>e.style.setProperty('--i',i))};
+ // his own words: four beats, the quotation marks and the last beat in brass
+ const quote=()=>{const q=$('#ec-q'),Q=sxL().ec_q;if(!q||!Q)return;q.textContent='';const mk=(t,c,j,tag)=>{const e=document.createElement(tag||'span');if(c)e.className=c;e.textContent=t;e.style.setProperty('--j',j);return e};
+  q.append(mk(Q[0],'q',0,'i'),mk(Q[1],'',0),' ',mk(Q[2],'',1),document.createElement('br'),' ',mk(Q[3],'',2),' ',mk(Q[4],'k',3),mk(Q[5],'q',3,'i'));q.style.fontSize='';
+  // on one line on a wide screen: a little smaller if the column is short
+  if(!fxMob()&&getComputedStyle(q).whiteSpace==='nowrap')for(let n=0;n<8&&q.scrollWidth>q.clientWidth+1;n++)q.style.fontSize=(parseFloat(getComputedStyle(q).fontSize)*.96).toFixed(1)+'px'};
+ const put=()=>{try{if(!fx3Init()||!F3.img||!F3.img.portrait)return;['#ec-img','#sx-av'].forEach(s=>{const im=$(s);if(im&&!im.getAttribute('src'))im.src=F3.img.portrait});fxGrain();const g=$('#fx-grain').style.backgroundImage;if(g)$('#sx-c').style.setProperty('--grain',g)}catch(_){}};
+ const o=sxChoice;sxChoice=function(){put();const L=sxL();$('#sx-mail').href='mailto:jcgm@actonbrotherslondon.com?subject='+encodeURIComponent(L.ec_s);$('#sx-again').textContent=FX.seen?L.ec_w:L.ec_w0;const r=o.apply(this,arguments);order();quote();return r};
+ const s0=fxStart;fxStart=function(){FX.seen=true;return s0.apply(this,arguments)};
+ const k=$('#sx-know');if(k)k.onclick=()=>{if(!SX.ready){SX.want=sxChoice;return}sxChoice()};
+ order();if(document.readyState!=='loading')setTimeout(put,500);else addEventListener('DOMContentLoaded',()=>setTimeout(put,500));addEventListener('resize',()=>{if($('#sx-c').classList.contains('on'))quote()})})();
 
 </script>
 <div id="rs" class="sheet rs"></div>
