@@ -2772,8 +2772,8 @@ if(!rm&&'IntersectionObserver' in window){lp.classList.add('anim');var io=new In
 <ul class="ec-pts"><li class="ec-l" data-sx="ec_1"></li><li class="ec-l" data-sx="ec_2"></li><li class="ec-l" data-sx="ec_3"></li><li class="ec-l" data-sx="ec_4"></li></ul>
 <p class="ec-of ec-l" data-sx="ec_o">Start with one round. If it works, we continue.</p>
 <p class="ec-av ec-l" data-sx="ec_a"></p>
-<div class="ec-btn ec-l"><a class="ec-b pri" id="sx-mail" href="mailto:jcgm@actonbrotherslondon.com?subject=First%20round" data-sx="ec_m">Get in touch</a><a class="ec-b" id="sx-page" href="https://actonbrotherslondon.com/motorsport" target="_blank" rel="noopener" data-sx="ec_p">My page</a><a class="ec-b" id="sx-li" href="https://www.linkedin.com/in/jean-christian-girerd-812044405/" target="_blank" rel="noopener">LinkedIn</a></div>
-<p class="ec-ct ec-l"><a href="mailto:jcgm@actonbrotherslondon.com" id="sx-mail2">jcgm@actonbrotherslondon.com</a> · <a href="tel:+33745217306" id="sx-tel">+33 7 45 21 73 06</a></p>
+<div class="ec-btn ec-l"><a class="ec-b pri" id="sx-mail" href="mailto:jcgm@actonbrotherslondon.com?subject=First%20round" target="_blank" rel="noopener" data-sx="ec_m">Get in touch</a><a class="ec-b" id="sx-page" href="https://actonbrotherslondon.com/motorsport" target="_blank" rel="noopener" data-sx="ec_p">My page</a><a class="ec-b" id="sx-li" href="https://www.linkedin.com/in/jean-christian-girerd-812044405/" target="_blank" rel="noopener">LinkedIn</a></div>
+<p class="ec-ct ec-l"><a href="mailto:jcgm@actonbrotherslondon.com" id="sx-mail2" target="_blank" rel="noopener">jcgm@actonbrotherslondon.com</a> · <a href="tel:+393446197756" id="sx-tel">+39 344 619 7756</a></p>
 <p class="ec-lk ec-l"><button class="sx-lnk" id="sx-tour" data-sx="ec_x">Explore the tool</button><button class="sx-lnk" id="sx-again" data-sx="ec_w">Watch again</button></p>
 </div>
 </div>
@@ -5412,15 +5412,21 @@ F2.ch.c9={a:FXL2.c9[0],b:FXL2.c9[1],hold:true,tin:'wipe',td:1,build(){const S=f2
 (function(){f2Clock();
  const order=()=>{$$('#sx-c .ec-l').forEach((e,i)=>e.style.setProperty('--i',i))};
  // his own words: three beats, the quotation marks and the last beat in brass
+ // on one line on a wide screen: a little smaller if the column is short. Only the size is touched, so nothing replays when the window changes
+ const fit=()=>{const q=$('#ec-q');if(!q||!q.firstChild)return;q.style.fontSize='';if(!fxMob()&&getComputedStyle(q).whiteSpace==='nowrap')for(let n=0;n<8&&q.scrollWidth>q.clientWidth+1;n++)q.style.fontSize=(parseFloat(getComputedStyle(q).fontSize)*.96).toFixed(1)+'px'};
  const quote=()=>{const q=$('#ec-q'),Q=sxL().ec_q;if(!q||!Q)return;q.textContent='';const mk=(t,c,j,tag)=>{const e=document.createElement(tag||'span');if(c)e.className=c;e.textContent=t;e.style.setProperty('--j',j);return e};
-  q.append(mk(Q[0],'q',0,'i'),mk(Q[1],'',0),document.createElement('br'),' ',mk(Q[2],'',1),' ',mk(Q[3],'k',2),mk(Q[4],'q',2,'i'));q.style.fontSize='';
-  // on one line on a wide screen: a little smaller if the column is short
-  if(!fxMob()&&getComputedStyle(q).whiteSpace==='nowrap')for(let n=0;n<8&&q.scrollWidth>q.clientWidth+1;n++)q.style.fontSize=(parseFloat(getComputedStyle(q).fontSize)*.96).toFixed(1)+'px'};
+  q.append(mk(Q[0],'q',0,'i'),mk(Q[1],'',0),document.createElement('br'),' ',mk(Q[2],'',1),' ',mk(Q[3],'k',2),mk(Q[4],'q',2,'i'));fit()};
  const put=()=>{try{if(!fx3Init()||!F3.img||!F3.img.portrait)return;['#ec-img','#sx-av'].forEach(s=>{const im=$(s);if(im&&!im.getAttribute('src'))im.src=F3.img.portrait});fxGrain();const g=$('#fx-grain').style.backgroundImage;if(g)$('#sx-c').style.setProperty('--grain',g)}catch(_){}};
  const o=sxChoice;sxChoice=function(){put();const L=sxL();$('#sx-mail').href='mailto:jcgm@actonbrotherslondon.com?subject='+encodeURIComponent(L.ec_s);$('#sx-again').textContent=FX.seen?L.ec_w:L.ec_w0;const r=o.apply(this,arguments);order();quote();return r};
  const s0=fxStart;fxStart=function(){FX.seen=true;return s0.apply(this,arguments)};
  const k=$('#sx-know');if(k)k.onclick=()=>{if(!SX.ready){SX.want=sxChoice;return}sxChoice()};
- order();if(document.readyState!=='loading')setTimeout(put,500);else addEventListener('DOMContentLoaded',()=>setTimeout(put,500));addEventListener('resize',()=>{if($('#sx-c').classList.contains('on'))quote()})})();
+ // ---- the card stays for as long as the visitor stays on the page: only its own actions take it away
+ const onCard=()=>$('#sx-c').classList.contains('on');
+ // the tool locks itself after 30 minutes without a gesture, and in the demonstration that lock reloads the page: never while the card is shown
+ const lk0=lockNow;lockNow=function(){if(onCard())return Promise.resolve();return lk0.apply(this,arguments)};
+ // keys: Tab moves between the card's controls, Enter or Space presses the one in focus; nothing else is heard, and nothing reaches the tool underneath (its shortcuts, Escape, the command palette)
+ addEventListener('keydown',x=>{if(!onCard())return;x.stopImmediatePropagation();const k=x.key;if((x.metaKey||x.ctrlKey)&&k&&k.toLowerCase()==='k')x.preventDefault()},true);
+ order();if(document.readyState!=='loading')setTimeout(put,500);else addEventListener('DOMContentLoaded',()=>setTimeout(put,500));addEventListener('resize',()=>{if($('#sx-c').classList.contains('on'))fit()})})();
 
 </script>
 <div id="rs" class="sheet rs"></div>
