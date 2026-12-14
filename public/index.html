@@ -5117,12 +5117,15 @@ function fxScoreMake(SR){const T=78.7,N=Math.round(SR*T),o=new Float32Array(N),T
  function finish(){for(let i=0;i<N;i++){let y=o[i]*1.4;const a=Math.abs(y);if(a>.5)y=Math.sign(y)*(.5+.3*Math.tanh((a-.5)/.3));o[i]=y}const f=Math.round(SR*.02);for(let i=0;i<f;i++)o[N-1-i]*=i/f;return o}
  return {o,N,SR,step,finish}}
 //@@SCORE1
-const SND={SR:24000,job:null,pcm:null,src:null,vol:.4};
+const SND={SR:24000,job:null,pcm:null,src:null,vol:.25};
+// the master feeds the ceiling directly. The former compressor is gone: at these levels it compressed nothing and only added a gain of its own, about 3 dB
+// the ceiling on the way out: straight up to -14 dBFS, then a soft knee that can never pass -12 dBFS, whatever comes in and whatever the device
+function fxCeil(){const n=4097,c=new Float32Array(n),k=.2,r=Math.pow(10,-12/20)-k;for(let i=0;i<n;i++){const x=i/(n-1)*2-1,a=Math.abs(x);c[i]=a<=k?x:Math.sign(x)*(k+r*Math.tanh((a-k)/r))}return c}
 FX.snd=false;
 function fxScoreBg(){if(SND.pcm||SND.job)return;const J=SND.job=fxScoreMake(SND.SR);const run=()=>{if(SND.pcm||SND.job!==J)return;if(J.step(SND.SR*4)){SND.pcm=J.finish();SND.job=null;fxBuf()}else setTimeout(run,24)};setTimeout(run,60)}
 function fxScoreNow(){if(SND.pcm)return;const J=SND.job||fxScoreMake(SND.SR);while(!J.step(SND.SR*20));SND.pcm=J.finish();SND.job=null}
 function fxBuf(){if(!FX.ac||!SND.pcm||FX.buf)return;try{const b=FX.ac.createBuffer(1,SND.pcm.length,SND.SR);b.getChannelData(0).set(SND.pcm);FX.buf=b;fxAud()}catch(_){}}
-function fxAudio(){if(FX.ac)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;try{const ac=FX.ac=new AC(),out=FX.out=ac.createGain(),cp=ac.createDynamicsCompressor();out.gain.value=0;cp.threshold.value=-22;cp.knee.value=24;cp.ratio.value=3;cp.attack.value=.02;cp.release.value=.3;out.connect(cp);cp.connect(ac.destination);const bus=FX.bus=ac.createGain();bus.gain.value=0;bus.connect(cp);ac.onstatechange=()=>{fxSndUI();fxAud()};fxRecLoad();
+function fxAudio(){if(FX.ac)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;try{const ac=FX.ac=new AC(),out=FX.out=ac.createGain();out.gain.value=0;const lim=FX.lim=ac.createWaveShaper();lim.curve=fxCeil();out.connect(lim);lim.connect(ac.destination);const bus=FX.bus=ac.createGain();bus.gain.value=0;bus.connect(out);ac.onstatechange=()=>{fxSndUI();fxAud()};fxRecLoad();
   if(!SND.pcm)fxScoreBg();else fxBuf();return true}catch(_){FX.ac=null;return false}}
 const fxHear=()=>!!(FX.snd&&FX.ac&&FX.ac.state==='running');
 function fxSndUI(){const on=fxHear(),b=$('#fx-snd');if(!b)return;b.setAttribute('aria-pressed',on?'true':'false');$('#fx-sndl').textContent=sxL().f_snd[on?1:0]}
@@ -5138,7 +5141,7 @@ function fxSnd0(){if(FX.snd)fxAudio();fxSndUI()}
 
 // ======== the cabin and the chime (14 Dec)
 // The cabin: one stretch of the recording, closed into a loop with a two second crossfade so that no seam can be heard, whatever padding the decoder leaves at the ends.
-// It runs under the film from chapter 01, drops low for the midnight scene and leaves as the start lights come on. Levels: the loop is brought to one reference level, then played at 13.5 % (5 % at midnight).
+// It runs under the film from chapter 01, drops low for the midnight scene and leaves as the start lights come on. Levels: everything passes under one master at 25 %. Under it, the loop is brought to one reference level and played at 7 % (2.6 % at midnight, the same proportion as before), the chime at 20 %.
 // The chime is a notification: it sounds only when a window, a card or an alert opens, on that frame. It is scheduled on the audio clock a few frames ahead, so it does not wait for a frame; never twice within 3 s.
 const CAB={buf:null,norm:1,src:null,g:null,ding:null,last:-9,pend:null,cues:null,busy:false,fc:0,log:[]};
 function fxRecLoad(){if(CAB.busy||!FX.ac)return;CAB.busy=true;let J;try{J=JSON.parse($('#sx-snd').textContent)}catch(_){return}
@@ -5147,11 +5150,11 @@ function fxRecLoad(){if(CAB.busy||!FX.ac)return;CAB.busy=true;let J;try{J=JSON.p
 function fxLoop(b){const sr=b.sampleRate,ch=b.numberOfChannels,tr=Math.round(sr*.15),X=Math.round(sr*2),N=b.length-2*tr-X;if(N<sr*4)return b;const o=FX.ac.createBuffer(ch,N,sr);let e=0;
  for(let c=0;c<ch;c++){const s=b.getChannelData(c),d=o.getChannelData(c);for(let i=0;i<N;i++){let v=s[tr+i];if(i<X){const u=i/X*Math.PI/2;v=v*Math.sin(u)+s[tr+N+i]*Math.cos(u)}d[i]=v;e+=v*v}}
  CAB.norm=Math.min(12,.2/(Math.sqrt(e/(N*ch))||1));return o}
-// the chime starts on its very first sample: any silence the decoder leaves in front is skipped. Peak brought to one level, then played at 35 %
+// the chime starts on its very first sample: any silence the decoder leaves in front is skipped. Peak brought to one level, then played at 20 % under the master
 function fxDingPrep(b){let pk=0;for(let c=0;c<b.numberOfChannels;c++){const s=b.getChannelData(c);for(let i=0;i<s.length;i++){const a=Math.abs(s[i]);if(a>pk)pk=a}}if(!pk)return null;let on=b.length;
- for(let c=0;c<b.numberOfChannels;c++){const s=b.getChannelData(c);for(let i=0;i<on;i++)if(Math.abs(s[i])>pk*.02){on=i;break}}return {buf:b,off:Math.max(0,on/b.sampleRate-.001),gain:.35*Math.min(4,.89/pk)}}
+ for(let c=0;c<b.numberOfChannels;c++){const s=b.getChannelData(c);for(let i=0;i<on;i++)if(Math.abs(s[i])>pk*.02){on=i;break}}return {buf:b,off:Math.max(0,on/b.sampleRate-.001),gain:.2*Math.min(4,.89/pk)}}
 const fxSS=(a,b,x)=>{const u=x<=a?0:x>=b?1:(x-a)/(b-a);return u*u*(3-2*u)};
-function fxCabEnv(t){const C=k=>FXC.find(x=>x.k===k),a=C('c1').a,m=C('c5').a,q=fxCues(),rb=q.length>4?q[4]:m+5.5,f=C('fin').a+.3;return fxSS(a,a+3,t)*(.135-.085*fxSS(m,m+1.2,t)*(1-fxSS(rb+.3,rb+3.3,t)))*(1-fxSS(f,f+2,t))}
+function fxCabEnv(t){const C=k=>FXC.find(x=>x.k===k),a=C('c1').a,m=C('c5').a,q=fxCues(),rb=q.length>4?q[4]:m+5.5,f=C('fin').a+.3;return fxSS(a,a+3,t)*(.07-.044*fxSS(m,m+1.2,t)*(1-fxSS(rb+.3,rb+3.3,t)))*(1-fxSS(f,f+2,t))}
 // where the chime belongs, in film seconds: the first frame on which each window can be seen (2 % of its opacity), found from the same curves that draw it
 function fxCues(){if(CAB.cues)return CAB.cues;const first=(fn,a,b)=>{for(let i=0;i<44;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b},ch=F2.ch,o=[];
  try{const io=(k,r0,d)=>fxInv(ch[k].a+first(r=>Math.min(1,f2E(r,r0,r0+d)*1.6)>=.02,r0,r0+d));
