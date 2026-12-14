@@ -2342,6 +2342,79 @@ html.sx-dl .sx-ci .sx-we{--dw:min(250px,29vh)}
 .sx-fsh::after{content:"";position:absolute;inset:-3px 0 -11px}
 .sx-fsh:hover{color:#F3EEE3!important}
 .sx-fsh:focus-visible{outline:2px solid #F3EEE3;outline-offset:3px}
+
+/* ======== the device (14 Dec). A tablet built around the screen of each chapter: thin dark bezel, screen corners of 18 px, a graphite edge with a fine chamfer that takes the key light from the top left, a warm rim low on the right, a soft shadow under it. No brand, no camera */
+#sx-f{--bz:clamp(9px,.85vw,15px)}
+.f2-lay.dv{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
+.dv-t{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+.dv-s{position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#0F1714}
+.dv-s>.f2-h{border:0!important;border-radius:0!important;box-shadow:none!important;background:#0F1714!important}
+.dv-f{position:absolute;inset:calc(var(--bz) * -1);border:var(--bz) solid #050706;border-radius:calc(18px + var(--bz));pointer-events:none;box-sizing:border-box;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 2px #F3EEE30a,0 3px 4px 3px #000,0 30px 54px -16px #000,0 80px 130px -40px #000}
+/* the edge: a band of dark graphite aluminium, lighter where the key light falls (top left), a warm rim low on the right; then the chamfer, one fine bright line on the lit side */
+.dv-f::before,.dv-f::after,.f2-phw::before,.f2-phw::after{content:"";position:absolute;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dv-f::before{inset:calc(var(--bz) * -1 - 3px);border-radius:calc(18px + var(--bz) + 3px);padding:3px;background:linear-gradient(135deg,#9a9f9b 0,#5b605d 7%,#2b302e 22%,#171b19 50%,#101311 72%,#3b352b 90%,#6b5d40 100%)}
+.dv-f::after{inset:calc(var(--bz) * -1);border-radius:calc(18px + var(--bz));padding:1px;background:linear-gradient(135deg,#F3EEE3d9 0,#F3EEE366 10%,#F3EEE31a 30%,#0000 52%,#0000 78%,#CDBE9F4d 100%)}
+.dv-g{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(118deg,#F3EEE300 34%,#F3EEE309 46%,#F3EEE309 52%,#F3EEE300 64%);background-size:240% 100%;background-position:calc(50% + var(--gx,0%)) 0}
+.dv-sh{position:absolute;left:3%;right:3%;bottom:calc(var(--bz) * -1 - 9%);height:13%;border-radius:50%;background:radial-gradient(closest-side,#000000d9 0,#00000099 35%,#00000040 68%,#00000000 100%);pointer-events:none}
+/* the phone of chapters 02 and 07: the same body. No notch, no camera */
+.f2-phone{border:0;background:#050706;box-shadow:inset 0 0 0 1px #000,0 3px 4px 3px #000,0 30px 54px -16px #000,0 80px 130px -40px #000}
+.f2-notch{display:none}
+.f2-scr{inset:9px;border-radius:calc(var(--phr,38px) - 9px);background:#0F1714}
+.f2-phw::before{inset:-3px;border-radius:calc(var(--phr,38px) + 3px);padding:3px;background:linear-gradient(135deg,#9a9f9b 0,#5b605d 7%,#2b302e 22%,#171b19 50%,#101311 72%,#3b352b 90%,#6b5d40 100%);z-index:2}
+.f2-phw::after{inset:0;border-radius:var(--phr,38px);padding:1px;background:linear-gradient(135deg,#F3EEE3d9 0,#F3EEE366 10%,#F3EEE31a 30%,#0000 52%,#0000 78%,#CDBE9F4d 100%);z-index:2}
+/* the budget of chapter 07: its tablet keeps the proportions of a tablet, the panel sits in the middle of the screen */
+.f2-bud.dv .dv-s{display:flex;flex-direction:column;justify-content:center}
+/* the season of chapter 08: the grid is the screen; the tablet is seen from the other side, a calm fixed angle */
+.f2-sgw.dv .f2-sg{border:0!important;border-radius:0!important;box-shadow:none!important;background:#0F1714!important}
+.dv-still{transform:rotateY(3deg) rotateX(1.5deg)}
+@media(max-width:767px),(max-width:999px) and (orientation:portrait){.dv-still{transform:rotateX(2deg)}}
+@media(prefers-reduced-motion:reduce){.dv-still{transform:none}}
+/* chapter 01: the countdown rolls inside a tablet held upright. The window is cut in the column the list already runs in */
+#fx-s1 .fx-lay{clip-path:inset(var(--d1t,12vh) 0 var(--d1b,13vh) 0 round 18px)}
+#fx-d1{position:absolute;right:var(--fxr,6vw);width:var(--fxw,700px);top:var(--d1t,12vh);bottom:var(--d1b,13vh);pointer-events:none}
+#fx-d1 .dv-f{z-index:2}
+@media(max-width:767px),(max-width:999px) and (orientation:portrait){#fx-d1{right:auto;left:calc((100vw - var(--fxw,330px)) / 2)}}
+
+/* chapter 03, the map: city in ivory, flight and time in warm grey, right next to each dot */
+#sx .f2-fl{line-height:1.25}
+#sx .f2-fl b{font-size:calc(13px * var(--fk,1));font-weight:600;letter-spacing:.01em;color:#F3EEE3}
+#sx .f2-fl small{margin-top:2px;font-size:calc(11px * var(--fk,1));color:#8C8A82;opacity:1;font-variant-numeric:tabular-nums}
+#sx .f2-dst{color:#F3EEE3}
+
+/* ======== design pass of 14 Dec: welcome, opening, end card, light */
+/* welcome: the dial floats under the key light (top left), a faint shadow under it; everything arrives in order, 0.08 s apart, 6 px up, in under 1.4 s */
+.sx-we::before{content:"";position:absolute;inset:-26% -30%;z-index:-1;pointer-events:none;background:radial-gradient(52% 52% at 34% 28%,#F3EEE30b 0,#F3EEE300 70%)}
+.sx-we::after{content:"";position:absolute;left:8%;right:8%;bottom:-13%;height:14%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#000000b3 0,#00000059 45%,#00000000 100%)}
+@keyframes sxup{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+@keyframes sxdial{from{opacity:0;transform:translate3d(0,6px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sxglide{0%,78%{transform:translate3d(-140%,0,0) skewX(-18deg)}100%{transform:translate3d(260%,0,0) skewX(-18deg)}}
+@media(prefers-reduced-motion:no-preference){
+#sx-w.sx-in{animation:none!important}
+#sx-w.sx-in .sx-we{animation:sxdial .55s cubic-bezier(.16,1,.3,1) both}
+#sx-w.sx-in h1,#sx-w.sx-in .sx-lead,#sx-w.sx-in .sx-note,#sx-w.sx-in .sx-see h2,#sx-w.sx-in .sx-see li,#sx-w.sx-in .sx-sig,#sx-w.sx-in #sx-start,#sx-w.sx-in .sx-sub,#sx-w.sx-in .sx-know{animation:sxup .42s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.16s + var(--n,0) * .08s)}
+#sx-w .sx-lead{--n:1}#sx-w .sx-note{--n:2}#sx-w .sx-see h2{--n:3}#sx-w .sx-see li:nth-child(1){--n:4}#sx-w .sx-see li:nth-child(2){--n:5}#sx-w .sx-see li:nth-child(3){--n:6}#sx-w .sx-sig{--n:7}#sx-w #sx-start{--n:8}#sx-w .sx-sub{--n:9}#sx-w .sx-know{--n:10}
+#sx-start::after{animation:sxglide 7s cubic-bezier(.65,0,.35,1) 2.4s infinite}}
+/* Start: ivory, a fine inner highlight, a light that crosses it slowly now and then; a precise hover and press */
+#sx-start{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #07090A14,0 1px 1px #07090A,0 14px 26px -14px #000!important;transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s,background .18s}
+#sx-start::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;background:linear-gradient(90deg,#ffffff00,#ffffff47 50%,#ffffff00);transform:translate3d(-140%,0,0) skewX(-18deg)}
+#sx-start:hover{opacity:1;background:#F6F2E9!important;transform:translate3d(0,-1px,0);box-shadow:inset 0 1px 0 #ffffff73,inset 0 -1px 0 #07090A14,0 1px 1px #07090A,0 18px 30px -14px #000!important}
+#sx-start:active{transform:translate3d(0,0,0) scale(.985);background:#E9E3D6!important;box-shadow:inset 0 1px 2px #07090A33,0 1px 1px #07090A!important}
+.sx-know,.sx-fsh{transition:color .18s}
+/* opening: the same key light on the dial, and a faint reflection of the dial and its needle on the black below it (where the browser can draw one) */
+#fx-d3::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(64% 64% at 30% 24%,#F3EEE30f 0,#F3EEE300 62%)}
+#fx-d3{-webkit-box-reflect:below 0 linear-gradient(to bottom,#00000000 78%,#0000001c 100%)}
+#fx-who p:first-child span{will-change:opacity}
+/* end card: the buttons answer the hand */
+.ec-b{transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s,background .18s,box-shadow .18s}
+.ec-b:hover{transform:translate3d(0,-1px,0);border-color:#F3EEE3b3}
+.ec-b:active{transform:scale(.985)}
+.ec-b.pri{box-shadow:inset 0 1px 0 #ffffff59,0 14px 26px -14px #000}
+.ec-b.pri:hover{background:#F6F2E9;border-color:#F6F2E9}
+.ec-b.pri:active{background:#E9E3D6;border-color:#E9E3D6}
+.ec .sx-lnk,.ec-ct a{transition:color .18s}
+.ec-ph::after{background:linear-gradient(135deg,#F3EEE30d 0,#F3EEE300 36%),radial-gradient(120% 100% at 50% 42%,#07090A00 52%,#07090A80 100%)}
+/* one key light for the whole film, from the top left; it sits behind everything */
+#sx-f::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(85% 70% at 10% -6%,#F3EEE309 0,#F3EEE304 34%,#F3EEE300 66%)}
 /* guests of a round: the team's cards, with the values of the welcome on the line */
 .gc .pc-h{grid-template-columns:40px minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.5fr) auto 22px;gap:12px}
 .gc .gv{min-width:0}
@@ -2756,7 +2829,7 @@ if(!rm&&'IntersectionObserver' in window){lp.classList.add('anim');var io=new In
 <canvas id="fx-cv" aria-hidden="true"></canvas>
 <canvas id="fx-dial" aria-hidden="true"></canvas><div id="fx-d3" aria-hidden="true"></div><div id="fx-who"><p></p><p></p></div><i id="fx-line" aria-hidden="true"></i>
 <div id="fx-stage" aria-hidden="true">
-<div class="fx-shot" id="fx-s1"><div class="fx-lay fx-soft"><div class="fx-cam"><div class="fx-roll"></div></div></div><div class="fx-lay fx-sharp"><div class="fx-cam"><div class="fx-roll"></div><i class="fx-edge"></i></div></div><div class="fx-prog"></div></div>
+<div class="fx-shot" id="fx-s1"><div class="fx-lay fx-soft"><div class="fx-cam"><div class="fx-roll"></div></div></div><div class="fx-lay fx-sharp"><div class="fx-cam"><div class="fx-roll"></div><i class="fx-edge"></i></div></div><div id="fx-d1" aria-hidden="true"><i class="dv-sh"></i><i class="dv-g"></i><i class="dv-f"></i></div><div class="fx-prog"></div></div>
 <div class="fx-shot" id="fx-s9"><div><p id="fx-p1"></p><small id="fx-p1s"></small></div></div>
 </div>
 <div id="fx-fgp" aria-hidden="true"><i class="fx-streak"></i><i class="fx-ring"></i></div>
@@ -5089,7 +5162,9 @@ function fx3Film(t,cx,cy,S,G){const h=$('#fx-d3'),d=F3.dial,k=cx+'|'+cy+'|'+S,T=
  h.style.transform='translate3d(0,'+gy.toFixed(1)+'px,0) scale('+((rm?1:1+.04*fcl(T/D.C,0,1))*(1-.4*gl)*(1+(rm?0:.08*ex))).toFixed(4)+')';
  fxDialAsm(d,T,rm);if(rm)fxDialSet(d,D.IDLE);else fxDialSet(d,fx3Needle(T),{g:T<D.A?0:fss(D.A,D.A+.14,T),hold7:T>=D.B-.02&&T<D.C+.02,t:T});
  // who this is: two lines under the dial, held two seconds
- const w=$('#fx-who');if(w){const a=rm?fss(.2,.7,T):feo(fcl((T-D.W1[0])/(D.W1[1]-D.W1[0]),0,1)),b=rm?fss(.3,.8,T):feo(fcl((T-D.W2[0])/(D.W2[1]-D.W2[0]),0,1)),o=1-fss(D.X0,D.X0+.38,T),kk=Math.round(a*100)+'|'+Math.round(b*100)+'|'+Math.round(o*100);if(w.__k!==kk){w.__k=kk;w.style.visibility=(a>0&&o>0)?'visible':'hidden';const A=w.children[0].style,B=w.children[1].style;A.opacity=(a*o).toFixed(3);B.opacity=(b*o).toFixed(3);A.transform=rm?'none':'translate3d(0,'+((1-a)*8).toFixed(1)+'px,0)';B.transform=rm?'none':'translate3d(0,'+((1-b)*10-(1-o)*6).toFixed(1)+'px,0)'}}}
+ const w=$('#fx-who');if(w){const a=rm?fss(.2,.7,T):feo(fcl((T-D.W1[0])/(D.W1[1]-D.W1[0]),0,1)),b=rm?fss(.3,.8,T):feo(fcl((T-D.W2[0])/(D.W2[1]-D.W2[0]),0,1)),o=1-fss(D.X0,D.X0+.38,T),kk=Math.round(a*100)+'|'+Math.round(b*100)+'|'+Math.round(o*100);if(w.__k!==kk){w.__k=kk;w.style.visibility=(a>0&&o>0)?'visible':'hidden';const A=w.children[0].style,B=w.children[1].style;B.opacity=(b*o).toFixed(3);
+  // the name arrives letter by letter while its tracking tightens to its final value
+  {const N=w.children[0];if(!rm&&N.__tx!==N.textContent){const tx=N.textContent;N.textContent='';N.__sp=[...tx].map(ch=>{const s=document.createElement('span');s.textContent=ch;N.append(s);return s});N.__tx=N.textContent}const sp=!rm&&N.__sp;if(sp){const n=sp.length;A.opacity=(a>0?o:0).toFixed(3);A.letterSpacing=(.18+.16*(1-a)).toFixed(3)+'em';A.transform='none';for(let i=0;i<n;i++)sp[i].style.opacity=(fcl(a*(n+6)-i,0,6)/6).toFixed(2)}else{A.opacity=(a*o).toFixed(3);A.transform='none'}}B.transform=rm?'none':'translate3d(0,'+((1-b)*10-(1-o)*6).toFixed(1)+'px,0)'}}}
 function fx3Idle(){}
 // titles of the two doors: the closing words in gold italic
 Object.assign(SXT.en,{w_em:'race weekend.'});Object.assign(SXT.fr,{w_em:'à la minute près.'});
@@ -5237,18 +5312,25 @@ function f2Tilt(L,u,k){k=Math.min(1,k||1);return FX.rm?'':L.mob?' rotateX('+(flp
 // rack focus: what the caption talks about stays sharp, the rest of the copied screen sits two pixels soft and at seventy percent
 function f2Focus(o,els,v){els=(els||[]).filter(Boolean);const same=o.__fe&&o.__fe.length===els.length&&o.__fe.every((e,i)=>e===els[i]);if(!same){o.__fe=els;o.w.querySelectorAll('.f2-dim').forEach(x=>x.classList.remove('f2-dim'));const keep=new Set();els.forEach(e=>{for(let x=e;x&&x!==o.w;x=x.parentElement)keep.add(x)});const walk=n=>{[...n.children].forEach(c=>{if(els.includes(c))return;if(keep.has(c))walk(c);else c.classList.add('f2-dim')})};if(els.length)walk(o.w)}const k=Math.round(fcl(v,0,1)*20)/20;if(o.__fv!==k){o.__fv=k;o.h.style.setProperty('--fo',k)}}
 function f2Lay(k){const c=F2.ch[k],s=$('#f2-'+k);if(!c||!c.ok||!c.layout||!F2.L||!s||!$('#sx-f').classList.contains('on'))return;const d=s.style.display,tr=s.style.transform;s.style.display='block';s.style.transform='none';try{c.layout(F2.L);c.laid=true}finally{s.style.display=d;s.style.transform=tr}}
-function f2Need(k){const c=F2.ch[k];if(!c||c.ok)return c&&c.ok;if(!sxEv())return false;try{c.build();c.ok=true;f2Lay(k)}catch(err){c.ok=false;c.err=err;if(!c.warned){c.warned=true;console.error('film '+k,err)}}return c.ok}
+// ---- the device (14 Dec): the main screen of a chapter sits in a tablet. The screen is the window the chapter already laid out; the body is built around it, and the
+// tilt the chapter gives its card is handed to the whole device, so glass, bezel and edge move as one object. Nothing is cut: the content still travels inside the screen
+// last figure: the side the object is seen from in that chapter (degrees added to the tilt), so that each chapter has its own angle
+const F2DV={c2:['sheet','sheetW',0,0],c4:['msg','mW',0,6.5],c5:['c','cW',0,0],c6:['bu','bW',0,5.5],c7:['g','W',1,0],c8:['c','W',0,7]};
+function f2DevMake(k){const d=F2DV[k],c=F2.ch[k];if(!d||!c||!c.m||c.dv)return;const o=c.m[d[0]],W=c.m[d[1]],h=o&&(o.h||o);if(!h||!W||h.parentNode!==W)return;W.classList.add('dv');const T=f2El('div','dv-t'+(d[2]?' dv-still':'')),S=f2El('div','dv-s');W.insertBefore(T,h);S.append(h);T.append(f2El('i','dv-sh'),S,f2El('i','dv-g'),f2El('i','dv-f'));c.dv={T,S,h,s:null,fix:!!d[2],yaw:d[3]||0}}
+// between two chapters the camera travels round the object: it arrives a few degrees from one side and leaves by the other, on the curve of the shot
+function f2DevTilt(c,i,o){const D=c.dv,h=D.h,tr=h.style.transform,ob=FX.rm||(F2.L&&F2.L.mob)?0:Math.round(((1-i)*9-o*9)*20)/20;if(tr===D.s&&ob===D.ob)return;let m,rest;if(tr===D.s){m=[0,D.s,''];rest=D.rest}else{m=/^(translate3d\([^)]*\))?\s*(.*)$/.exec(tr||'')||[];rest=m[2]&&m[2]!=='none'?m[2]:'';D.rest=rest}D.ob=ob;const yw=FX.rm||!rest?0:D.yaw;D.T.style.transform=(rest||'')+(ob||yw?' rotateY('+(ob+yw).toFixed(2)+'deg)':'')||'none';if(tr!==D.s){h.style.transform=m[1]||'none';D.s=h.style.transform}const a=/rotateY\((-?[\d.]+)deg\)/.exec(rest),x=/rotateX\((-?[\d.]+)deg\)/.exec(rest),g=Math.round(((a?+a[1]:0)+ob+yw)*7*10+(x?+x[1]:0)*30)/10;if(D.g!==g){D.g=g;D.T.style.setProperty('--gx',g+'%')}}
+function f2Need(k){const c=F2.ch[k];if(!c||c.ok)return c&&c.ok;if(!sxEv())return false;try{c.build();f2DevMake(k);c.ok=true;f2Lay(k)}catch(err){c.ok=false;c.err=err;if(!c.warned){c.warned=true;console.error('film '+k,err)}}return c.ok}
 function fx2Layout(){const f=$('#sx-f');if(!f.classList.contains('on'))return;const W=innerWidth,H=innerHeight,mob=fxMob(),low=H<520&&!mob;let R;
  if(mob){const cap=$('#fx-cap'),fm=parseFloat(f.style.getPropertyValue('--fm'))||20,fw=W-2*fm,K=['k0','k9','kt','k1'].filter(c=>f.classList.contains(c)),old=cap.innerHTML,ofs=cap.style.fontSize;K.forEach(c=>f.classList.remove(c));f.classList.add('k1');let cb=0;sxL().f_cap.slice(2,12).forEach(s=>{cap.textContent=s.replace(/_/g,'');fxCapFit(cap);cb=Math.max(cb,cap.getBoundingClientRect().bottom)});cap.innerHTML=old;cap.style.fontSize=ofs;f.classList.remove('k1');K.forEach(c=>f.classList.add(c));R={x:fm,y:cb+18,w:fw,h:H-104-cb-18}}
  else R={x:W*(low?.45:.45),y:H*(low?.12:.11),w:W*(low?.5:.47),h:H*(low?.7:.74)};
- const K=mob?1:Math.max(1,Math.min(W/1440,H/900));f.style.setProperty('--fk',K.toFixed(3));const cT=Math.max(H*.125,108),cF=fcl(W*.044,44,76*K),fy=Math.max(H*.235,cT+cF*1.05+30);f.style.setProperty('--fcd',Math.round(cT)+'px');F2.L={W,H,mob,low,R,K,full:low?{x:W*.08,y:H*.31,w:W*.84,h:H*.49}:{x:W*.08,y:fy,w:W*.84,h:H*.84-fy},cT,cF};Object.keys(F2.ch).forEach(f2Lay)}
+ const K=mob?1:Math.max(1,Math.min(W/1440,H/900));f.style.setProperty('--fk',K.toFixed(3));const cT=Math.max(H*.125,108),cF=fcl(W*.044,44,76*K),fy=Math.max(H*.235,cT+cF*1.05+30);f.style.setProperty('--fcd',Math.round(cT)+'px');{const pg=$('#fx-s1 .fx-prog'),pb=pg?pg.getBoundingClientRect():null;if(mob&&pb&&pb.height>0)f.style.setProperty('--d1t',Math.round(pb.bottom+30)+'px');else if(mob)f.style.setProperty('--d1t',Math.round(R.y+86)+'px');else f.style.removeProperty('--d1t');if(mob)f.style.setProperty('--d1b','112px');else f.style.removeProperty('--d1b')}F2.L={W,H,mob,low,R,K,full:low?{x:W*.08,y:H*.31,w:W*.84,h:H*.49}:{x:W*.08,y:fy,w:W*.84,h:H*.84-fy},cT,cF};Object.keys(F2.ch).forEach(f2Lay)}
 // ---- one continuous camera: a chapter is entered and left by a designed move (push through, pull back, light wipe), never by a cut
 const F2TR={push:(el,i,o)=>{const s=(.74+.26*i)*(1+.5*o),y=(1-i)*46;return 'translate3d(0,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')'},pull:(el,i,o)=>{const s=(1.32-.32*i)*(1-.26*o);return 'translate3d(0,'+(o*-30).toFixed(1)+'px,0) scale('+s.toFixed(4)+')'},wipe:(el,i,o)=>'translate3d('+((1-i)*40-o*40).toFixed(1)+'px,0,0)',rise:(el,i,o)=>'translate3d(0,'+((1-i)*12).toFixed(1)+'px,0)'};
 function fx2Render(t){let wipe=0;for(const k in F2.ch){const c=F2.ch[k],d=(c.td||1.15)*(c.sp||1),i=FX.rm?fss(c.a-.1,c.a+.5,t):f2E(t,c.a-d*.45,c.a+d*.55),o=c.hold?0:FX.rm?fss(c.b-.5,c.b-.05,t):f2E(t,c.b-d*.55,c.b+d*.45),vis=i>0&&o<1;let s=$('#f2-'+k);
   if(!vis||!f2Need(k)||(!c.laid&&(f2Lay(k),!c.laid))){if(s&&s.__on){s.__on=false;s.style.display='none'}continue}
   s=$('#f2-'+k);if(!s.__on){s.__on=true;s.style.display='block'}const op=Math.min(1,i*1.7)*(1-Math.min(1,o*1.7));s.style.opacity=op.toFixed(3);
   if(!FX.rm){s.style.transform=(F2TR[c.tin||'push'])(s,i,0)+(o>0?' '+(F2TR[c.tout||'push'])(s,1,o):'');if(c.tin==='wipe'&&i>0&&i<1)wipe=i}else s.style.transform='none';
-  c.render(t,t-c.a,op)}
+  c.render(t,t-c.a,op);if(c.dv&&!c.dv.fix)f2DevTilt(c,i,o)}
  const w=$('#fx-wipe');if(w){const k=Math.round(wipe*400);if(w.__k!==k){w.__k=k;w.style.visibility=wipe>0?'visible':'hidden';if(wipe>0)w.style.transform='translate3d('+(-60+wipe*220).toFixed(2)+'vw,0,0) skewX(-14deg)'}}}
 // built ahead, one screen at a time, while the film plays
 function fx2Pre(){clearTimeout(F2.pt);const k=Object.keys(F2.ch).find(x=>!F2.ch[x].ok&&!F2.ch[x].warned);if(!k)return;F2.pt=setTimeout(()=>{if(SX.ready&&sxEv()&&(FX.on||$('#sx-w').classList.contains('on')))f2Need(k);fx2Pre()},FX.on?260:420)}
@@ -5300,11 +5382,12 @@ F2.ch.c2={a:FXL2.c2[0],b:FXL2.c2[1],tin:'push',tout:'pull',build(){const S=f2Sho
  ev:[[.6,'tap'],[1.1,'tap'],[1.7,'tap'],[2.2,'tap'],[2.7,'tap'],[4.6,'warn'],[7.1,'whoosh'],[7.9,'key'],[8.3,'key'],[8.7,'key'],[10,'lock']]};
 // ---- chapter 3: the flights on a map (decor: the tool has no map; flights, cities and times are the demo's). The arcs are drawn one after the other towards the circuit, which then pulses once
 const F2MAP={c:156,r:112,lon0:-14,lat1:62,st:.5,d:'AAAAAMD//3+A/////////////w8AAAAA/P//A/j/////////////AAAAAID//3+A/////////////w8AACAA/P//n/kP/P//////////AAAAAMD///8DAOD//////////w8AAAAA9P//H4D/////////////AAAAAIB//H8A8P///////////w8AxAEA4IH/ARD+////////////AAAPAAAA8B8C4P///////////w8A+g8AABj/ETj+////////////AAB/AADg4T/A/////////////w8A4AcAAD/8APz/////////////AID8AADw2QDA/////////////w8Awh8AAP4hAPj/////////////APjhAQDgDIDx/////////////w/wD34AADwD////////////////AH/ADwDg/////////////////w/wj/8B+P//////////////////AP7wf+D//////////////////w/4B/8H/v//////////////////AAf8P+D//////////////////w8AAPzH////////////////////AAD4kf///////////////////w8AIAH4////////////////////AAAA4P///////////////////w8AAOj/////////////////////AAAg/v///////////////////w8AgP//////////////////////AADg/////////////////////w8AAPj/////////////////////AAAA////////////H/7//////w8AAMD/////////Hz/g////////AAAA/P/////////AA////////w8AAID////4////B/z9////////AAAA/v//D/z//z+Agf///////w8AAOD///nB////AQDA////////AAAA/v8HPvj//x8AAPj//////w/A//9/GOAP/P//AAAA/v//////APz//wMA/QD//w8AAID//////w+A//9/AIYfwP//AAAA+P//////APz//wNg8A/4/w/gA4D//////w+A//8PAAD4gf//g/8D/P//////APj/PwBwAH74Jwf//////////w/A//8BAAbAkx/h////////////APz/DwJgABD4A////////////w/g/38AAAYAA37w////////////AP7/DwAAABDAA/z//////////w/A/38AAACAAcjh////////////APz/AwAA4AOgA/r//////////w/A/w8AAAg4ADiA////////////AIB/ALz/AwIAAPD59f///////w8AEAD+/x8AAAAACA7/////////AAAB+P//AwAAAAAA8P///////w8AMOH//z8AAIAXAAz/////////AID/////BwAAAABg8P///////w8A+P///w8AAAAAAID/////////AOD/////AwAAAAAA+P///////w+A/////z8AAAAAAMD/////////APz//////wDAAQAA/P///////w/g//////9/AD8AAMD/////////AP7//////wfwPwAA/v///////w/w////////AP9/8PD/////////AP/////////w/////////////w/g////////////////////////AP//////////////////H/7//w/4/////////////93////g////wP///////////////f//H/z//w/+//////////////v///+B/////P////////////9/+f//P/D//+///////////////w////8H/P///v//////////////8P///4DL/////////////////w/+//8PAPz/////////////////4f///wSQ/////////////////z/8//9fgAF8////////////////w////wceAPD//////////////3/4////4AMA////////////////B/7/////APD//////////////3/g/////z8A////////////////D/z/////B/D////////////////B//////8A////////////////P/z/////B/D////////////////D/////z8A////////////////f/j/////AfD///////////////8D/////y8A////////////////f8D///9/APD///////////////8H/P///wcA////////////////f8D///8/APD///////////////8f+P///wEA/////////////////wH///8HAPD///////////////8/4P//fwAA/////////////////wP+/38AAPD///////////////8/wP//AQAA/////////////////wf+/w8AAPD///////////////9/4P9/AAAA/////////////////x/8fwAAAPD/////////////////x/8DAAAA///////////////////6BwAAAPD/////////////////3wcAAAAA//////////////////8bAAAAAPD/////////////////fwAAAAAA//////////////////8DAAYAAPD/////////////////fwA+AAAA//////////////////+P/wMAAPD///////////////////8/AAAA/v///////////////////wMAAOD///////////////////8fAAAA/P///////////////////wEAAMD///////////////////8PAAAA/P///////////////////wAAAAD///////////////////8HAAAA4P//////////////////PwAAAAD4//8P/v////////////8DAAAA'};
-const F2AP={MXP:[8.72,45.63],BCN:[2.08,41.3],LHR:[-.45,51.47],FCO:[12.25,41.8]};
+// each city on its true position (the city, not its airport), in the projection of the map. Names as they are said, in the language of the page
+const F2AP={MXP:[9.19,45.46],BCN:[2.17,41.39],LHR:[-.13,51.51],FCO:[12.5,41.9]},F2CN={MXP:['Milan','Milan','L,T,TL,R'],BCN:['Barcelona','Barcelone','L,B,BL,T'],LHR:['London','Londres','L,T,R,B'],FCO:['Rome','Rome','B,R,BL,T']},F2LAT0=14;
 F2.ch.c3={a:FXL2.c3[0],b:FXL2.c3[1],tin:'pull',tout:'wipe',build(){const S=f2Shot('c3'),m=this.m={S},e=sxEv(),d=logiData(e);
   m.fl=d.flights.slice(0,4).map(f=>{const p=e.people.find(x=>String(x.fout||'').trim().toUpperCase()===String(f.fl).trim().toUpperCase())||{},it=(e.it||{})[p.id]||{},dep=String(it.dep||''),code=(/\(([A-Z]{3})\)/.exec(dep)||[])[1];return {fl:f.fl,when:f.when,city:dep.split(',')[0].replace(/\s*\([A-Z]{3}\)\s*$/,''),code,pt:F2AP[code]||[9,45]}});
   m.cv=f2El('canvas','f2-map');S.append(m.cv);// each departure city is named, with its flight and its time (all three from the demo's itineraries)
-  m.lab=m.fl.map(f=>{const l=f2El('div','f2-fl','<b></b><small><span></span><span></span></small>');l.children[0].textContent=f.city;l.children[1].children[0].textContent=f.fl;l.children[1].children[1].textContent=f.when;S.append(l);try{if(DEMO_FR)frEl(l)}catch(_){}return l});m.dst=f2El('div','f2-dst');m.dst.textContent=e.circuit||e.name||'';S.append(m.dst);
+  m.lab=m.fl.map(f=>{const l=f2El('div','f2-fl','<b></b><small><span></span><span></span></small>');let fr=false;try{fr=!!DEMO_FR}catch(_){}const cn=F2CN[f.code];l.children[0].textContent=cn?cn[fr?1:0]:f.city;l.children[1].children[0].textContent=f.fl;l.children[1].children[1].textContent=(/(\d{1,2}:\d{2})\s*$/.exec(String(f.when))||[0,f.when])[1];S.append(l);return l});m.dst=f2El('div','f2-dst');m.dst.textContent=e.circuit||e.name||'';S.append(m.dst);
   const pw=f2El('div','f2-lay f2-logi');S.append(pw);m.pW=pw;const h=f2El('div','f2-lgw','<div class="mh"><h2></h2></div><div class="mb" id="lg-b"></div>');h.querySelector('h2').textContent='Logistics: '+(e.name||'');h.querySelector('#lg-b').innerHTML=logiHTML(e,d);m.p=f2Host(pw,'f2-card',h,640);
   m.g=m.p.qa('.lg-g');m.g.forEach((g,i)=>{if(i>2)g.style.display='none'});m.gr=m.g.slice(0,3).map(g=>[...g.querySelectorAll('.lg-r')]);
   // hotel rooms arrive name by name
@@ -5313,29 +5396,33 @@ F2.ch.c3={a:FXL2.c3[0],b:FXL2.c3[1],tin:'pull',tout:'wipe',build(){const S=f2Sho
  layout(L){const m=this.m,R=L.R,W=L.W,H=L.H,cv=m.cv;let d=Math.min(window.devicePixelRatio||1,2);if(W*H*d*d>4.6e6)d=Math.max(1,Math.sqrt(4.6e6/(W*H)));cv.width=Math.round(W*d);cv.height=Math.round(H*d);m.d=d;
   // the map: Europe to the Gulf, fitted in the frame
   // the whole map stays inside the frame; on a phone the city labels stand above it
-  const lh=Math.max(34,...m.lab.map(l=>l.offsetHeight)),pitch=L.mob?fcl(R.h*.34/Math.max(1,m.lab.length),lh+4,lh+12):lh+14,legH=L.mob?pitch*m.lab.length+6:0,box=L.mob?{x:R.x,y:R.y+legH,w:R.w,h:Math.max(120,R.h-legH)}:{x:W*.3,y:H*.06,w:W*.66,h:H*.84},lonW=F2MAP.c*F2MAP.st,latH=F2MAP.r*F2MAP.st,asp=lonW*.8/latH,mw=Math.min(box.w,box.h*asp),mh=mw/asp;m.mx=box.x+(box.w-mw)/2;m.my=box.y+(box.h-mh)/2;m.mw=mw;m.mh=mh;
-  m.pt=(lon,lat)=>[m.mx+(lon-F2MAP.lon0)/lonW*mw,m.my+(F2MAP.lat1-lat)/latH*mh];m.B=m.pt(50.55,26.05);m.O=m.fl.map(f=>m.pt(f.pt[0],f.pt[1]));
-  const k=document.createElement('canvas');k.width=cv.width;k.height=cv.height;const x=k.getContext('2d');x.setTransform(d,0,0,d,0,0);const cw=mw/F2MAP.c,chh=mh/F2MAP.r,rr=Math.max(.55,cw*.3);
-  x.strokeStyle='rgba(140,138,130,.07)';x.lineWidth=1;for(let lo=-10;lo<=60;lo+=10){const p=m.pt(lo,62),q=m.pt(lo,6);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}for(let la=10;la<=60;la+=10){const p=m.pt(-14,la),q=m.pt(64,la);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
-  x.fillStyle='rgba(140,138,130,.42)';m.land.forEach(i=>{const c=i%F2MAP.c,r=(i/F2MAP.c)|0;x.beginPath();x.arc(m.mx+(c+.5)*cw,m.my+(r+.5)*chh,rr,0,6.2832);x.fill()});
-  const g=x.createRadialGradient(m.B[0],m.B[1],0,m.B[0],m.B[1],mw*.75);g.addColorStop(0,'rgba(7,9,10,0)');g.addColorStop(.55,'rgba(7,9,10,.25)');g.addColorStop(1,'rgba(7,9,10,.9)');x.fillStyle=g;x.fillRect(0,0,W,H);m.base=k;
+  const lh=Math.max(28,...m.lab.map(l=>l.offsetHeight)),box=L.mob?{x:R.x,y:R.y,w:R.w,h:Math.max(120,R.h)}:{x:W*.3,y:H*.09,w:W*.64,h:H*.78},lonW=F2MAP.c*F2MAP.st,latH=F2MAP.lat1-F2LAT0,rows=Math.round(latH/F2MAP.st),asp=lonW*.8/latH,mw=Math.min(box.w,box.h*asp),mh=mw/asp;m.mx=box.x+(box.w-mw)/2;m.my=box.y+(box.h-mh)/2;m.mw=mw;m.mh=mh;
+  m.pt=(lon,lat)=>[m.mx+(lon-F2MAP.lon0)/lonW*mw,m.my+(F2MAP.lat1-lat)/latH*mh];m.B=m.pt(50.51,26.03);m.O=m.fl.map(f=>m.pt(f.pt[0],f.pt[1]));
+  const k=document.createElement('canvas');k.width=cv.width;k.height=cv.height;const x=k.getContext('2d');x.setTransform(d,0,0,d,0,0);const cw=mw/F2MAP.c,chh=mh/rows,rr=Math.max(.6,cw*.31);
+  x.fillStyle='rgba(140,138,130,.5)';m.land.forEach(i=>{const c=i%F2MAP.c,r=(i/F2MAP.c)|0;if(r>=rows)return;x.beginPath();x.arc(m.mx+(c+.5)*cw,m.my+(r+.5)*chh,rr,0,6.2832);x.fill()});
+  const g=x.createRadialGradient(m.B[0],m.B[1],0,m.B[0],m.B[1],mw*.75);g.addColorStop(0,'rgba(7,9,10,0)');g.addColorStop(.6,'rgba(7,9,10,.12)');g.addColorStop(1,'rgba(7,9,10,.45)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  // the edges of the map dissolve into the black: nothing is cut by a straight side
+  {const e=Math.min(mw,mh)*.08,cut=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'#07090a');q.addColorStop(1,'rgba(7,9,10,0)');x.fillStyle=q;x.fillRect(rx,ry,rw,rh)};x.globalCompositeOperation='destination-out';cut(m.mx,0,m.mx+e,0,0,0,m.mx+e,H);cut(m.mx+mw,0,m.mx+mw-e,0,m.mx+mw-e,0,W,H);cut(0,m.my,0,m.my+e,0,0,W,m.my+e);cut(0,m.my+mh,0,m.my+mh-e,0,m.my+mh-e,W,H);x.globalCompositeOperation='source-over'}m.base=k;
   const pwd=L.mob?R.w:Math.min(R.w,720*L.K),ph=R.h;Object.assign(m.pW.style,{left:(L.mob?R.x:R.x+R.w-pwd)+'px',top:R.y+'px',width:pwd+'px',height:ph+'px'});m.g.forEach(x=>{x.style.opacity='1'});f2Fit(m.p,pwd,470,1.5);m.g.forEach(x=>{x.__v=-1});
   const top=m.p.w.getBoundingClientRect().top,zk=f2ZK(m.p);m.gy=m.g.slice(0,3).map(g=>(g.getBoundingClientRect().top-top)*zk);m.gb=m.g.slice(0,3).map(g=>(g.getBoundingClientRect().bottom-top)*zk);m.py=R.y;m.L=L;m.ph=ph;
   m.lw=m.lab.map(l=>l.offsetWidth);
-  // labels: a column to the west of the cities on a wide screen (north to south), a staggered list above the map on a phone (west to east); a fine line ties each to its city
-  {const n=m.lab.length,ix=m.O.map((o,i)=>i);m.LP=[];if(L.mob){ix.sort((a,b)=>m.O[a][0]-m.O[b][0]);ix.forEach((i,k)=>{const o=m.O[i],x=Math.max(R.x,Math.min(o[0]-8,W-14-m.lw[i])),y=R.y+k*pitch;m.LP[i]={x,y,r:0,ax:x+3,ay:y+lh+1}})}
-   else{ix.sort((a,b)=>m.O[a][1]-m.O[b][1]);const xr=Math.max(16+Math.max(...m.lw),Math.min(...m.O.map(o=>o[0]))-46*L.K),yc=m.O.reduce((s,o)=>s+o[1],0)/n,y0=Math.max(L.full.y-10,yc-(n*pitch-14)/2);ix.forEach((i,k)=>{const y=y0+k*pitch;m.LP[i]={x:xr,y,r:1,ax:xr+9,ay:y+lh/2}})}
-   m.lab.forEach((l,i)=>{const P=m.LP[i];l.style.transform='translate3d('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px,0)'+(P.r?' translateX(-100%)':'');l.style.textAlign=P.r?'right':'left'})}m.arc=m.O.map((o,i)=>{const B=m.B,mx=(o[0]+B[0])/2,my=(o[1]+B[1])/2,dx=B[0]-o[0],dy=B[1]-o[1],k2=.2+.035*i;return {o,c:[mx+dy*k2*.5,my-Math.abs(dx)*k2]}})},
+  m.arc=m.O.map((o,i)=>{const B=m.B,mx=(o[0]+B[0])/2,my=(o[1]+B[1])/2,dx=B[0]-o[0],dy=B[1]-o[1],k2=.2+.035*i;return {o,c:[mx+dy*k2*.5,my-Math.abs(dx)*k2]}});m.ap=[];m.arc.forEach(A=>{for(let k=3;k<=56;k++){const v=k/56,w=1-v;m.ap.push([w*w*A.o[0]+2*w*v*A.c[0]+v*v*m.B[0],w*w*A.o[1]+2*w*v*A.c[1]+v*v*m.B[1]])}});
+  // labels: each one right next to its city (10 px), inside the map, never on another label nor on another city. Each city has its preferred sides; the first that is free is taken
+  {const G=10,bx=L.mob?{x0:R.x,y0:R.y+2,x1:R.x+R.w,y1:R.y+R.h-2}:{x0:m.mx+2,y0:m.my+2,x1:m.mx+mw-2,y1:m.my+mh-2},done=[],pts=m.O.concat([m.B]),hit=(a,b,g)=>a.x<b.x+b.w+g&&b.x<a.x+a.w+g&&a.y<b.y+b.h+g&&b.y<a.y+a.h+g;m.LP=[];
+   m.fl.forEach((f,i)=>{const o=m.O[i],w=m.lw[i],C={},mk=(s,g)=>{C['L'+s]=[-g-w,-lh/2,1];C['R'+s]=[g,-lh/2,0];C['B'+s]=[-5,g,0];C['T'+s]=[-5,-g-lh,0];C['BL'+s]=[-w+5,g,1];C['TL'+s]=[-w+5,-g-lh,1]};mk('',G);mk('2',G+12);mk('3',G+28);mk('4',G+46);mk('5',G+66);const p0=((F2CN[f.code]||[0,0,'L,R,B,T'])[2]+',R,B,T,BL,TL,L').split(','),pref=p0.concat(p0.map(k=>k+'2'),p0.map(k=>k+'3'),p0.map(k=>k+'4'),p0.map(k=>k+'5'));let best=null,any=null;
+    for(const k of pref){const c=C[k];if(!c)continue;const r={x:o[0]+c[0],y:o[1]+c[1],w,h:lh},inb=r.x>=bx.x0&&r.x+w<=bx.x1&&r.y>=bx.y0&&r.y+lh<=bx.y1;if(!inb)continue;if(!any)any={c,r};if(done.some(d=>hit(r,d,5))||pts.some((q,j)=>j!==i&&q[0]>r.x-7&&q[0]<r.x+w+7&&q[1]>r.y-7&&q[1]<r.y+lh+7)||m.ap.some(q=>q[0]>r.x-4&&q[0]<r.x+w+4&&q[1]>r.y-3&&q[1]<r.y+lh+3))continue;best={c,r};break}
+    const P=best||any||{c:C.R,r:{x:o[0]+G,y:o[1]-lh/2,w,h:lh}};done.push(P.r);m.LP[i]={dx:P.c[0],dy:P.c[1],r:P.c[2]};m.lab[i].style.textAlign=P.c[2]?'right':'left'})}},
  render(t,r){const m=this.m,L=m.L,rm=FX.rm,c=m.cv.getContext('2d'),d=m.d,W=L.W,H=L.H,out=0,B=m.B;
   if(out<1){c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);const push=rm?1:1+.04*f2E(r,0,7.5);c.save();c.translate(B[0],B[1]);c.scale(push,push);c.translate(-B[0],-B[1]);c.globalAlpha=(1-out)*f2E(r,-.4,.9);c.drawImage(m.base,0,0,W,H);
-   const pu=rm?0:f2T(r,4.75,6.35);if(pu>0&&pu<1){const q=1-(1-pu)*(1-pu);c.beginPath();c.arc(B[0],B[1],5+q*30*L.K,0,6.2832);c.strokeStyle='rgba(243,238,227,'+((1-pu)*.42).toFixed(3)+')';c.lineWidth=1.2;c.stroke()}c.beginPath();c.arc(B[0],B[1],4.4,0,6.2832);c.fillStyle='#f3eee3';c.fill();
+   const pu=rm?0:f2T(r,4.75,6.35);if(pu>0&&pu<1){const q=1-(1-pu)*(1-pu);c.beginPath();c.arc(B[0],B[1],5+q*30*L.K,0,6.2832);c.strokeStyle='rgba(243,238,227,'+((1-pu)*.42).toFixed(3)+')';c.lineWidth=1.2;c.stroke()}c.beginPath();c.arc(B[0],B[1],4.2,0,6.2832);c.fillStyle='#f3eee3';c.fill();
    m.arc.forEach((a,i)=>{const t0=.55+i*1.02,u=rm?(r>t0?1:0):f2E(r,t0,t0+1.05),lb=m.lab[i];if(u<=0){if(lb)f2Op(lb,0);return}const o=a.o,q=a.c,N=56,n=Math.max(1,Math.round(N*u));
-    c.beginPath();c.arc(o[0],o[1],3.2,0,6.2832);c.fillStyle='rgba(243,238,227,.95)';c.fill();c.beginPath();let px=o[0],py=o[1];c.moveTo(px,py);for(let k=1;k<=n;k++){const v=k/N,w=1-v;px=w*w*o[0]+2*w*v*q[0]+v*v*B[0];py=w*w*o[1]+2*w*v*q[1]+v*v*B[1];c.lineTo(px,py)}c.strokeStyle='rgba(243,238,227,.9)';c.lineWidth=1.1;c.stroke();
-    if(u<1){c.beginPath();c.arc(px,py,2.6,0,6.2832);c.fillStyle='rgba(243,238,227,.95)';c.fill()}
+    c.beginPath();c.arc(o[0],o[1],3,0,6.2832);c.fillStyle='rgba(243,238,227,.95)';c.fill();c.beginPath();let px=o[0],py=o[1];c.moveTo(px,py);for(let k=1;k<=n;k++){const v=k/N,w=1-v;px=w*w*o[0]+2*w*v*q[0]+v*v*B[0];py=w*w*o[1]+2*w*v*q[1]+v*v*B[1];c.lineTo(px,py)}c.strokeStyle='rgba(243,238,227,.78)';c.lineWidth=1;c.stroke();
+    // the point that travels: small, with a soft halo, like an aircraft seen from very high
+    if(u<1){const hg=c.createRadialGradient(px,py,0,px,py,11);hg.addColorStop(0,'rgba(243,238,227,.5)');hg.addColorStop(.35,'rgba(243,238,227,.16)');hg.addColorStop(1,'rgba(243,238,227,0)');c.fillStyle=hg;c.beginPath();c.arc(px,py,11,0,6.2832);c.fill();c.beginPath();c.arc(px,py,1.9,0,6.2832);c.fillStyle='#f3eee3';c.fill()}
     if(lb){const lo=f2E(r,t0+.1,t0+.8);f2Op(lb,lo);lb.__lo=lo}});
    c.restore();
-   // the fine lines from the labels to their cities (drawn outside the camera move, their far end follows the city)
-   m.lab.forEach((lb,i)=>{const lo=lb.__lo||0,P=m.LP&&m.LP[i];if(lo<=.01||!P)return;const o=m.O[i],ex=B[0]+(o[0]-B[0])*push,ey=B[1]+(o[1]-B[1])*push,dx=ex-P.ax,dy=ey-P.ay,dl=Math.hypot(dx,dy)||1;c.beginPath();c.moveTo(P.ax,P.ay);c.lineTo(ex-dx/dl*7,ey-dy/dl*7);c.strokeStyle='rgba(243,238,227,'+(.32*lo*(1-out)).toFixed(3)+')';c.lineWidth=1;c.stroke()});
+   // each label stays beside its city while the camera moves in
+   m.lab.forEach((lb,i)=>{const P=m.LP&&m.LP[i];if(!P||!(lb.__lo>0))return;const o=m.O[i],ex=B[0]+(o[0]-B[0])*push,ey=B[1]+(o[1]-B[1])*push;lb.style.transform='translate3d('+(ex+P.dx).toFixed(1)+'px,'+(ey+P.dy).toFixed(1)+'px,0)'});
    }else{if(m.cv.__c!==1){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,m.cv.width,m.cv.height)}m.lab.forEach(l=>f2Op(l,0))}m.cv.__c=out<1?0:1;
   f2Op(m.dst,f2E(r,.2,1.2));m.dst.style.transform=L.mob?'translate3d('+(B[0]-6).toFixed(1)+'px,'+(B[1]+14).toFixed(1)+'px,0) translateX(-100%)':'translate3d('+(B[0]+14).toFixed(1)+'px,'+(B[1]+10).toFixed(1)+'px,0)';
   // the logistics summary: flights, then hotels with rooms name by name, then transfers and vehicles. A block is shown when it has something to show
@@ -5422,7 +5509,7 @@ F2.ch.c6={a:FXL2.c6[0],b:FXL2.c6[1],tin:'wipe',tout:'pull',build(){const S=f2Sho
   const b=f2Keep(e=>{secOpen.budget=true;renderBudget();const bu=$('#bud').cloneNode(true),c=budCalc(e);return {bu,spent:c.spent,target:c.target}});renderBudget();
   m.bW=f2El('div','f2-lay f2-bud');S.append(m.bW);m.bu=f2Host(m.bW,'f2-card f2-pad f2-budh',b.bu,900);const big=m.bu.q('.bud-big');m.num=big?[...big.querySelectorAll('*')].find(x=>!x.children.length&&/\d[\d,.\s  ]{2,}/.test(x.textContent)&&/€/.test(x.textContent)):null;m.spent=b.spent;m.bar=m.bu.q('.bud-m');m.big=big;m.brow=m.bu.qa('#bud > *').slice(2);m.brow.slice(1).forEach(x=>x.remove());m.brow=m.brow.slice(0,1)},
  layout(L){const m=this.m,R=L.R,phh=L.mob?Math.min(R.h*1.04,640):Math.min(L.H*.8,900*L.K),phw=L.mob?Math.min(R.w,phh*.62):Math.min(phh*.56,R.w*.9);Object.assign(m.phW.style,{left:(L.mob?R.x+(R.w-phw)/2:R.x+R.w*.5-phw/2)+'px',top:(L.mob?R.y+(R.h-phh)/2:L.H*.47-phh/2)+'px',width:phw+'px',height:phh+'px'});m.lv.h.style.setProperty('--w',(phw-16)+'px');m.lv.h.style.setProperty('--z',(L.mob?Math.max(1.14,(phw-16)/330):L.low?Math.max(.62,(phw-16)/330):Math.max(1.3,(phw-16)/300)).toFixed(3));m.H=m.lv.w.getBoundingClientRect().height*f2ZK(m.lv);m.phh=phh;m.L=L;
-  const F=L.mob?R:L.full,bw=L.mob?F.w:Math.min(F.w*.8,980*L.K);Object.assign(m.bW.style,{left:(L.mob?F.x:Math.min(F.x+(F.w-bw)/2+L.W*.04,L.W*.92-bw))+'px',top:F.y+'px',width:bw+'px',height:'auto'});f2Fit(m.bu,bw-40,620,2.1);f2Fields(m.bu.w);m.bH=m.bu.h.getBoundingClientRect().height;m.bW.style.top=(F.y+Math.max(0,(F.h-m.bH)/2))+'px';m.bs=m.bH>F.h?F.h/m.bH:1;m.bW.style.transformOrigin='50% 0'},
+  const F=L.mob?R:L.full,bw=L.mob?F.w:Math.min(F.w*.8,980*L.K);Object.assign(m.bW.style,{left:(L.mob?F.x:Math.min(F.x+(F.w-bw)/2+L.W*.04,L.W*.92-bw))+'px',top:F.y+'px',width:bw+'px',height:'auto'});f2Fit(m.bu,bw-40,620,2.1);f2Fields(m.bu.w);if(this.dv)this.dv.S.style.minHeight=Math.round(bw*(L.mob?.62:.5))+'px';m.bH=(this.dv?this.dv.S:m.bu.h).getBoundingClientRect().height;m.bW.style.top=(F.y+Math.max(0,(F.h-m.bH)/2))+'px';m.bs=m.bH>F.h?F.h/m.bH:1;m.bW.style.transformOrigin='50% 0'},
  render(t,r){const m=this.m,L=m.L,rm=FX.rm,u=f2T(r,0,7),e=f2E(r,-.4,1.4),a=f2IO(m.phW,r,-2,7,1.1);
   if(a.on){m.phW.style.transform=rm?'none':'translate3d('+(a.o*(L.mob?0:60)).toFixed(1)+'px,'+((1-e)*90).toFixed(1)+'px,0) rotateY('+(L.mob?0:flp(-5,3,feq(u))).toFixed(2)+'deg) rotateX('+flp(4,1,e).toFixed(2)+'deg) scale('+(flp(.97,1.02,u)*(1-.12*a.o)).toFixed(4)+')';
    m.lv.h.style.transform='translate3d(0,'+(-Math.max(0,m.H-m.phh+50)*f2E(r,2.4,6.4)*.62).toFixed(1)+'px,0)';
@@ -5456,9 +5543,9 @@ F2.ch.c7={a:FXL2.c7[0],b:FXL2.c7[1],tin:'rise',tout:'push',build(){const S=f2Sho
 // ---- finale: five red lights, one after the other, a held second, then all out together. The last line, then a slow push through into the end card
 F2.ch.c9={a:FXL2.c9[0],b:FXL2.c9[1],hold:true,tin:'wipe',td:1,build(){const S=f2Shot('c9'),m=this.m={S};const g=f2El('div','f2-gan');for(let i=0;i<5;i++)g.append(f2El('i','f2-lamp','<b></b>'));S.append(g);m.g=g;m.h3=f2El('div','f2-l3','<img class="lp-off" alt="" draggable="false"><i class="lp-on"></i>');S.append(m.h3);if(F3.ok){m.h3.firstChild.src=F3.img.loff;m.on=m.h3.lastChild;m.on.style.backgroundImage='url("'+F3.img.lon+'")'}m.l=[...g.children]},
  layout(L){const m=this.m,w=Math.min(L.W*.8,L.H*1.15,820*L.K);m.g.style.setProperty('--lw',w+'px');m.g.style.top=(L.H*(L.mob?.3:.3))+'px';m.L=L;m.w3=Math.round(Math.min(L.W*.96,L.H*1.75,1340*L.K));m.h3h=Math.round(m.w3/2.9);m.h3.style.cssText='width:'+m.w3+'px;height:'+m.h3h+'px;left:'+Math.round((L.W-m.w3)/2)+'px;top:'+Math.round(L.H*.385-m.h3h/2)+'px'},
- // lights at 0.5, 0.95, 1.4, 1.85, 2.3; all out at 3.2; the last line holds; from 6.3 the camera pushes through the dark gantry
+ // lights at 0.5, 0.95, 1.4, 1.85, 2.3; all out at 3.2, with a brief afterglow that fades inside the glass; the last line holds; from 6.3 the camera pushes through the dark gantry
  render(t,r){const m=this.m,rm=FX.rm,T0=.5,ST=.45,OUT=3.2,E=FXL2.c9[1]-FXL2.c9[0],out=fss(OUT,OUT+.09,r),px=rm?0:feio(fcl((r-E)/1,0,1)),gone=rm?fss(E+.3,E+.9,r):px;
-  if(F3.ok&&m.on){const op=f2E(r,-.3,.7)*(1-Math.min(1,gone*1.5)),on=[0,1,2,3,4].map(i=>(fss(T0+i*ST,T0+.14+i*ST,r)*(1-fss(OUT,OUT+.15,r))).toFixed(3)),X=[19.77,34.92,49.99,65.09,80.05];m.g.style.display='none';m.h3.style.display='block';m.h3.style.opacity=op.toFixed(3);m.h3.style.transform=rm?'none':'scale('+(flp(1,1.03,f2T(r,-.3,E))*(1+.7*px)).toFixed(4)+')';
+  if(F3.ok&&m.on){const op=f2E(r,-.3,.7)*(1-Math.min(1,gone*1.5)),ag=rm?0:.2*(1-fss(OUT+.12,OUT+.95,r)),on=[0,1,2,3,4].map(i=>(fss(T0+i*ST,T0+.14+i*ST,r)*(1-fss(OUT,OUT+.12,r)*(1-ag))).toFixed(3)),X=[19.77,34.92,49.99,65.09,80.05];m.g.style.display='none';m.h3.style.display='block';m.h3.style.opacity=op.toFixed(3);m.h3.style.transform=rm?'none':'scale('+(flp(1,1.03,f2T(r,-.3,E))*(1+.7*px)).toFixed(4)+')';
    const k=on.join();if(m.on.__k!==k){m.on.__k=k;const g=on.map((a,i)=>'radial-gradient(ellipse 7.6% 22% at '+X[i]+'% 49.3%,rgba(7,9,10,'+a+') 0,rgba(7,9,10,'+a+') 62%,rgba(7,9,10,0) 100%)').join(',');m.on.style.webkitMaskImage=g;m.on.style.maskImage=g}}else{m.h3.style.display='none';m.g.style.display=''}m.g.style.opacity=(f2E(r,-.2,.6)*(1-fss(OUT+.1,OUT+1,r)*.8)*(1-gone)).toFixed(3);m.g.style.transform='translateX(-50%) scale('+(rm?1:flp(.96,1.05,f2T(r,0,E))*(1+.7*px)).toFixed(4)+')';
   m.l.forEach((l,i)=>{const a=T0+i*ST,on=fss(a,a+.08,r)*(1-out),k=Math.round(on*50);if(l.__k!==k){l.__k=k;l.style.setProperty('--on',on.toFixed(2))}})},
  ev:[[.5,'beat'],[.95,'beat'],[1.4,'beat'],[1.85,'beat'],[2.3,'beat'],[3.22,'engine']]};
